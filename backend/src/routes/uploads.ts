@@ -6,6 +6,12 @@ import { requireAuth, type AuthRequest } from "../middleware/requireAuth.js";
 import { createUploadUrl, S3_BUCKET, s3Client } from "../lib/s3.js";
 
 const router = Router();
+
+// Public ping to verify /api/uploads is mounted live
+router.get("/ping", (_req, res) => {
+  res.json({ ok: true, route: "uploads" });
+});
+
 router.use(requireAuth);
 
 const MAX_PDF_BYTES = 80 * 1024 * 1024; // 80 MB
@@ -64,9 +70,8 @@ router.post("/presign", async (req: AuthRequest, res) => {
   }
 });
 
-// PUT /api/uploads/direct?kind=pdf|audio&fileName=...
-// Streams directly from browser -> Node stream -> S3/Backblaze (no Backblaze CORS needed)
-router.put("/direct", async (req: AuthRequest, res) => {
+// POST /api/uploads/direct (also keep PUT just in case)
+async function handleDirectUpload(req: AuthRequest, res: import("express").Response) {
   const kind =
     req.query.kind === "pdf"
       ? "pdf"
@@ -78,7 +83,9 @@ router.put("/direct", async (req: AuthRequest, res) => {
   const contentType =
     (req.headers["content-type"] || "").split(";")[0].trim() ||
     (kind === "pdf" ? "application/pdf" : "audio/mpeg");
-  const contentLength = Number(req.headers["content-length"] || 0);
+  const contentLength = Number(
+    req.headers["content-length"] || req.query.fileSizeBytes || 0
+  );
 
   if (!kind || !fileName || !contentLength || contentLength <= 0) {
     res.status(400).json({ error: "Missing file metadata or Content-Length" });
@@ -124,6 +131,9 @@ router.put("/direct", async (req: AuthRequest, res) => {
     console.error("Direct S3 upload error:", err);
     res.status(500).json({ error: "Could not upload file to storage" });
   }
-});
+}
+
+router.post("/direct", handleDirectUpload);
+router.put("/direct", handleDirectUpload);
 
 export default router;

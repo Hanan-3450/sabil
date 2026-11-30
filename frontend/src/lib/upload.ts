@@ -15,11 +15,11 @@ export async function presignAndUpload(
 
   const url = `${API_BASE_URL}/api/uploads/direct?kind=${encodeURIComponent(
     kind
-  )}&fileName=${encodeURIComponent(file.name)}`;
+  )}&fileName=${encodeURIComponent(file.name)}&fileSizeBytes=${file.size}`;
 
   const key = await new Promise<string>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("PUT", url);
+    xhr.open("POST", url);
     xhr.setRequestHeader("Content-Type", contentType);
     if (token) {
       xhr.setRequestHeader("Authorization", `Bearer ${token}`);
