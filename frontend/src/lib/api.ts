@@ -16,6 +16,10 @@ export function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+export function wakeServer() {
+  fetch(`${API_BASE_URL}/api/health`).catch(() => {});
+}
+
 export class ApiError extends Error {
   status: number;
   constructor(message: string, status: number) {
@@ -38,17 +42,28 @@ export async function apiFetch<T>(
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  let res: Response;
-  try {
-    res = await fetch(`${API_BASE_URL}${path}`, {
-      ...options,
-      headers,
-    });
-  } catch {
-    throw new ApiError(
-      "Could not reach the server. If it was asleep, please wait a few seconds and try again.",
-      0
-    );
+  let res: Response | null = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      res = await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        headers,
+      });
+      break;
+    } catch {
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 2500));
+        continue;
+      }
+      throw new ApiError(
+        "Server is waking up—please wait a few seconds and click again.",
+        0
+      );
+    }
+  }
+
+  if (!res) {
+    throw new ApiError("Could not reach the server.", 0);
   }
 
   const data = await res.json().catch(() => ({}));

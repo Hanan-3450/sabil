@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { apiFetch, clearToken, getToken, setToken } from "../lib/api";
+import { apiFetch, clearToken, getToken, setToken, wakeServer } from "../lib/api";
 
 export interface User {
   id: string;
@@ -32,6 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const token = getToken();
     if (!token) {
+      wakeServer();
       setLoading(false);
       return;
     }
