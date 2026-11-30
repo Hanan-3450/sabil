@@ -525,6 +525,7 @@ export function LearnPage() {
               }`}
             >
               <PdfStudyViewer
+                kitabId={kitab.id}
                 pdfUrl={kitab.pdfUrl}
                 pdfFileName={kitab.pdfFileName}
                 bookmark={kitab.bookmark}

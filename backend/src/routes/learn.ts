@@ -1,7 +1,8 @@
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
-import { createDownloadUrl } from "../lib/s3.js";
+import { GetObjectCommand } from "@aws-sdk/client-s3";
+import { createDownloadUrl, S3_BUCKET, s3Client } from "../lib/s3.js";
 import { requireAuth, type AuthRequest } from "../middleware/requireAuth.js";
 
 const router = Router();
@@ -156,6 +157,47 @@ router.put("/kitabs/:id/bookmark", async (req: AuthRequest, res) => {
   } catch (err) {
     console.error("Save bookmark error:", err);
     res.status(500).json({ error: "Failed to save PDF bookmark" });
+  }
+});
+
+// GET /api/learn/kitabs/:id/pdf
+// Streams the PDF through our API so inline react-pdf never hits S3 CORS
+router.get("/kitabs/:id/pdf", async (req: AuthRequest, res) => {
+  const id = String(req.params.id);
+
+  try {
+    const kitab = await prisma.kitab.findFirst({
+      where: { id, userId: req.userId },
+      select: { pdfKey: true },
+    });
+
+    if (!kitab?.pdfKey) {
+      res.status(404).json({ error: "PDF not found" });
+      return;
+    }
+
+    const obj = await s3Client.send(
+      new GetObjectCommand({
+        Bucket: S3_BUCKET,
+        Key: kitab.pdfKey,
+      })
+    );
+
+    res.setHeader("Content-Type", "application/pdf");
+    if (obj.ContentLength) {
+      res.setHeader("Content-Length", String(obj.ContentLength));
+    }
+    res.setHeader("Cache-Control", "private, max-age=3600");
+
+    const stream = obj.Body as NodeJS.ReadableStream | undefined;
+    if (!stream) {
+      res.status(500).json({ error: "Empty PDF stream" });
+      return;
+    }
+    stream.pipe(res);
+  } catch (err) {
+    console.error("Stream PDF error:", err);
+    res.status(500).json({ error: "Could not load PDF" });
   }
 });
 

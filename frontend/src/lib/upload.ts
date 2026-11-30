@@ -1,15 +1,29 @@
-import { apiFetch } from "./api";
+import { getToken } from "./api";
 
-export function uploadFileWithProgress(
-  uploadUrl: string,
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:4000"
+).replace(/\/$/, "");
+
+export async function presignAndUpload(
+  kind: "pdf" | "audio",
   file: File,
-  contentType: string,
   onProgress: (percent: number) => void
-): Promise<void> {
-  return new Promise((resolve, reject) => {
+): Promise<{ key: string; contentType: string }> {
+  const fallbackType = kind === "pdf" ? "application/pdf" : "audio/mpeg";
+  const contentType = file.type || fallbackType;
+  const token = getToken();
+
+  const url = `${API_BASE_URL}/api/uploads/direct?kind=${encodeURIComponent(
+    kind
+  )}&fileName=${encodeURIComponent(file.name)}`;
+
+  const key = await new Promise<string>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("PUT", uploadUrl);
+    xhr.open("PUT", url);
     xhr.setRequestHeader("Content-Type", contentType);
+    if (token) {
+      xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+    }
 
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) {
@@ -18,44 +32,28 @@ export function uploadFileWithProgress(
     };
 
     xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
+      const data = (() => {
+        try {
+          return JSON.parse(xhr.responseText);
+        } catch {
+          return {};
+        }
+      })();
+
+      if (xhr.status >= 200 && xhr.status < 300 && data.key) {
         onProgress(100);
-        resolve();
+        resolve(data.key);
       } else {
-        reject(new Error(`Storage upload failed (${xhr.status})`));
+        reject(new Error(data.error || `Upload failed (${xhr.status})`));
       }
     };
 
     xhr.onerror = () => {
-      reject(new Error("Network or CORS error while uploading to storage"));
+      reject(new Error("Network error while uploading file. Please try again."));
     };
 
     xhr.send(file);
   });
-}
 
-export async function presignAndUpload(
-  kind: "pdf" | "audio",
-  file: File,
-  onProgress: (percent: number) => void
-): Promise<{ key: string; contentType: string }> {
-  const fallbackType =
-    kind === "pdf" ? "application/pdf" : "audio/mpeg";
-  const contentType = file.type || fallbackType;
-
-  const { uploadUrl, key } = await apiFetch<{
-    uploadUrl: string;
-    key: string;
-  }>("/api/uploads/presign", {
-    method: "POST",
-    body: JSON.stringify({
-      kind,
-      fileName: file.name,
-      contentType,
-      fileSizeBytes: file.size,
-    }),
-  });
-
-  await uploadFileWithProgress(uploadUrl, file, contentType, onProgress);
   return { key, contentType };
 }
