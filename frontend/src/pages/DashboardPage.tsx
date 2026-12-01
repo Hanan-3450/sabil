@@ -9,6 +9,7 @@ import {
   Play,
   Settings,
   Trash2,
+  ChevronDown, ChevronRight,
 } from "lucide-react";
 import { apiFetch, ApiError } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
@@ -76,6 +77,7 @@ export function DashboardPage() {
 
   const [filterCatId, setFilterCatId] = useState("");
   const [filterKitabId, setFilterKitabId] = useState("");
+  const [expandedNotes, setExpandedNotes] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     apiFetch<DashboardResponse>("/api/dashboard")
@@ -398,47 +400,98 @@ export function DashboardPage() {
             No saved notes yet. Notes written in the Learning Workspace appear here by Category and Kitab.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {filteredNotes.map((note) => (
-              <div
-                key={note.id}
-                className="rounded-xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-4 space-y-2.5"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="px-2 py-0.5 rounded bg-[#0227a1]/8 dark:bg-[#0227a1]/30 text-[#0227a1] dark:text-[#7C9BFF] font-medium">
-                      {note.category.name}
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-[#FAF8F5] dark:bg-[#121417] border border-[#E7E5E4] dark:border-[#2A2E35] font-medium">
-                      {note.kitab.title}
-                    </span>
-                    <span className="font-semibold">• {note.dersTitle}</span>
+          <div className="space-y-2.5">
+            {filteredNotes.map((note) => {
+              const isOpen = Boolean(expandedNotes[note.id]);
+              return (
+                <div
+                  key={note.id}
+                  className="rounded-xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] overflow-hidden"
+                >
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      setExpandedNotes((prev) => ({
+                        ...prev,
+                        [note.id]: !prev[note.id],
+                      }))
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setExpandedNotes((prev) => ({
+                          ...prev,
+                          [note.id]: !prev[note.id],
+                        }));
+                      }
+                    }}
+                    className="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#FAF8F5] dark:hover:bg-[#121417]/60 transition-colors"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {isOpen ? (
+                        <ChevronDown className="w-4 h-4 text-[#0227a1] dark:text-[#7C9BFF] shrink-0" />
+                      ) : (
+                        <ChevronRight className="w-4 h-4 text-[#57534E] dark:text-[#9CA3AF] shrink-0" />
+                      )}
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                          <span className="px-2 py-0.5 rounded bg-[#0227a1]/8 dark:bg-[#0227a1]/30 text-[#0227a1] dark:text-[#7C9BFF] font-medium">
+                            {note.category.name}
+                          </span>
+                          <span className="px-2 py-0.5 rounded bg-[#FAF8F5] dark:bg-[#121417] border border-[#E7E5E4] dark:border-[#2A2E35] font-medium">
+                            {note.kitab.title}
+                          </span>
+                          <span className="font-semibold">
+                            • {note.dersTitle}
+                          </span>
+                        </div>
+                        {!isOpen && (
+                          <p className="text-xs text-[#57534E] dark:text-[#9CA3AF] truncate">
+                            {note.content}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div
+                      className="flex items-center gap-2 shrink-0"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <span className="hidden sm:inline text-[11px] text-[#57534E] dark:text-[#9CA3AF]">
+                        {new Date(note.updatedAt).toLocaleDateString()}
+                      </span>
+                      <button
+                        onClick={() => handleDeleteNote(note.id)}
+                        className="p-1 text-[#57534E] hover:text-red-600 cursor-pointer"
+                        title="Delete note"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
 
-                  <button
-                    onClick={() => handleDeleteNote(note.id)}
-                    className="p-1 text-[#57534E] hover:text-red-600 cursor-pointer shrink-0"
-                    title="Delete note"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  {isOpen && (
+                    <div className="px-4 pb-4 pt-3 border-t border-[#E7E5E4] dark:border-[#2A2E35] space-y-3">
+                      <p className="text-xs text-[#1C1917] dark:text-[#ECEAE4] whitespace-pre-wrap leading-relaxed">
+                        {note.content}
+                      </p>
+                      <div className="flex items-center justify-between text-[11px] text-[#57534E] dark:text-[#9CA3AF]">
+                        <span>
+                          Updated {new Date(note.updatedAt).toLocaleDateString()}
+                        </span>
+                        <Link
+                          to={`/learn?categoryId=${note.categoryId}&kitabId=${note.kitabId}`}
+                          className="text-[#0227a1] dark:text-[#7C9BFF] hover:underline"
+                        >
+                          Open Kitab →
+                        </Link>
+                      </div>
+                    </div>
+                  )}
                 </div>
-
-                <p className="text-xs text-[#1C1917] dark:text-[#ECEAE4] whitespace-pre-wrap leading-relaxed">
-                  {note.content}
-                </p>
-
-                <div className="flex items-center justify-between pt-1 text-[11px] text-[#57534E] dark:text-[#9CA3AF]">
-                  <span>{new Date(note.updatedAt).toLocaleDateString()}</span>
-                  <Link
-                    to={`/learn?categoryId=${note.categoryId}&kitabId=${note.kitabId}`}
-                    className="text-[#0227a1] dark:text-[#7C9BFF] hover:underline"
-                  >
-                    Open Kitab →
-                  </Link>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

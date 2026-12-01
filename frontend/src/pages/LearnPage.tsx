@@ -3,6 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   BookOpen,
+  ChevronDown,
+  ChevronRight,
   Headphones,
   NotebookPen,
   Pencil,
@@ -97,6 +99,9 @@ export function LearnPage() {
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const [editNoteTitle, setEditNoteTitle] = useState("");
   const [editNoteContent, setEditNoteContent] = useState("");
+  const [expandedNoteIds, setExpandedNoteIds] = useState<
+    Record<string, boolean>
+  >({});
 
   useEffect(() => {
     Promise.all([
@@ -134,6 +139,7 @@ export function LearnPage() {
 
     setLoadingKitab(true);
     setError("");
+    setExpandedNoteIds({});
     apiFetch<{ kitab: LoadedKitab }>(`/api/learn/kitabs/${selectedKitabId}`)
       .then((res) => {
         setKitab(res.kitab);
@@ -307,6 +313,10 @@ export function LearnPage() {
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Failed to delete note");
     }
+  };
+
+  const toggleNoteExpand = (noteId: string) => {
+    setExpandedNoteIds((prev) => ({ ...prev, [noteId]: !prev[noteId] }));
   };
 
   if (loadingInit) {
@@ -674,7 +684,7 @@ export function LearnPage() {
                 )}
               </div>
 
-              {/* DERS NOTES */}
+              {/* DERS NOTES (Compact Accordion Rows) */}
               <div
                 className={`rounded-2xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-4 space-y-3 ${
                   mobilePane === "notes" ||
@@ -755,85 +765,128 @@ export function LearnPage() {
                     No notes yet. Click "Take Note" to start.
                   </p>
                 ) : (
-                  <div className="space-y-2.5 max-h-[55vh] overflow-y-auto pr-1">
-                    {kitab.notes.map((note) => (
-                      <div
-                        key={note.id}
-                        className="rounded-xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417] p-3 space-y-2"
-                      >
-                        {editingNoteId === note.id ? (
-                          <form
-                            onSubmit={(e) => handleUpdateNote(e, note.id)}
-                            className="space-y-2"
-                          >
-                            <input
-                              type="text"
-                              required
-                              value={editNoteTitle}
-                              onChange={(e) => setEditNoteTitle(e.target.value)}
-                              className="w-full px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs font-medium"
-                            />
-                            <textarea
-                              required
-                              rows={4}
-                              value={editNoteContent}
-                              onChange={(e) =>
-                                setEditNoteContent(e.target.value)
-                              }
-                              className="w-full px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs"
-                            />
-                            <div className="flex gap-2">
-                              <button
-                                type="submit"
-                                className="px-2.5 py-1 rounded bg-[#0227a1] text-white text-xs cursor-pointer"
-                              >
-                                Save
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setEditingNoteId(null)}
-                                className="px-2.5 py-1 rounded border border-[#E7E5E4] dark:border-[#2A2E35] text-xs cursor-pointer"
-                              >
-                                Cancel
-                              </button>
-                            </div>
-                          </form>
-                        ) : (
-                          <>
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-semibold text-[#0227a1] dark:text-[#7C9BFF]">
-                                {note.dersTitle}
-                              </span>
-                              <div className="flex items-center gap-1">
+                  <div className="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+                    {kitab.notes.map((note) => {
+                      const isExpanded = Boolean(expandedNoteIds[note.id]);
+                      const isEditing = editingNoteId === note.id;
+
+                      return (
+                        <div
+                          key={note.id}
+                          className="rounded-xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417] overflow-hidden"
+                        >
+                          {isEditing ? (
+                            <form
+                              onSubmit={(e) => handleUpdateNote(e, note.id)}
+                              className="p-3 space-y-2"
+                            >
+                              <input
+                                type="text"
+                                required
+                                value={editNoteTitle}
+                                onChange={(e) =>
+                                  setEditNoteTitle(e.target.value)
+                                }
+                                className="w-full px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs font-medium"
+                              />
+                              <textarea
+                                required
+                                rows={5}
+                                value={editNoteContent}
+                                onChange={(e) =>
+                                  setEditNoteContent(e.target.value)
+                                }
+                                className="w-full px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs leading-relaxed"
+                              />
+                              <div className="flex gap-2">
                                 <button
-                                  type="button"
-                                  onClick={() => {
-                                    setEditingNoteId(note.id);
-                                    setEditNoteTitle(note.dersTitle);
-                                    setEditNoteContent(note.content);
-                                  }}
-                                  className="p-1 text-[#57534E] hover:text-[#0227a1] dark:hover:text-[#7C9BFF] cursor-pointer"
-                                  title="Edit note"
+                                  type="submit"
+                                  className="px-2.5 py-1 rounded bg-[#0227a1] text-white text-xs cursor-pointer"
                                 >
-                                  <Pencil className="w-3.5 h-3.5" />
+                                  Save
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => handleDeleteNote(note.id)}
-                                  className="p-1 text-[#57534E] hover:text-red-600 cursor-pointer"
-                                  title="Delete note"
+                                  onClick={() => setEditingNoteId(null)}
+                                  className="px-2.5 py-1 rounded border border-[#E7E5E4] dark:border-[#2A2E35] text-xs cursor-pointer"
                                 >
-                                  <Trash2 className="w-3.5 h-3.5" />
+                                  Cancel
                                 </button>
                               </div>
-                            </div>
-                            <p className="text-xs whitespace-pre-wrap leading-relaxed">
-                              {note.content}
-                            </p>
-                          </>
-                        )}
-                      </div>
-                    ))}
+                            </form>
+                          ) : (
+                            <>
+                              <div
+                                role="button"
+                                tabIndex={0}
+                                onClick={() => toggleNoteExpand(note.id)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter" || e.key === " ") {
+                                    e.preventDefault();
+                                    toggleNoteExpand(note.id);
+                                  }
+                                }}
+                                className="px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors"
+                              >
+                                <div className="flex items-center gap-2 min-w-0">
+                                  {isExpanded ? (
+                                    <ChevronDown className="w-4 h-4 text-[#0227a1] dark:text-[#7C9BFF] shrink-0" />
+                                  ) : (
+                                    <ChevronRight className="w-4 h-4 text-[#57534E] dark:text-[#9CA3AF] shrink-0" />
+                                  )}
+                                  <div className="min-w-0">
+                                    <p className="text-xs font-semibold text-[#0227a1] dark:text-[#7C9BFF] truncate">
+                                      {note.dersTitle}
+                                    </p>
+                                    {!isExpanded && (
+                                      <p className="text-[11px] text-[#57534E] dark:text-[#9CA3AF] truncate">
+                                        {note.content}
+                                      </p>
+                                    )}
+                                  </div>
+                                </div>
+
+                                <div
+                                  className="flex items-center gap-1 shrink-0"
+                                  onClick={(e) => e.stopPropagation()}
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setExpandedNoteIds((prev) => ({
+                                        ...prev,
+                                        [note.id]: true,
+                                      }));
+                                      setEditingNoteId(note.id);
+                                      setEditNoteTitle(note.dersTitle);
+                                      setEditNoteContent(note.content);
+                                    }}
+                                    className="p-1 text-[#57534E] hover:text-[#0227a1] dark:hover:text-[#7C9BFF] cursor-pointer"
+                                    title="Edit note"
+                                  >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteNote(note.id)}
+                                    className="p-1 text-[#57534E] hover:text-red-600 cursor-pointer"
+                                    title="Delete note"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              </div>
+
+                              {isExpanded && (
+                                <div className="px-3.5 pb-3 pt-2 border-t border-[#E7E5E4] dark:border-[#2A2E35] text-xs whitespace-pre-wrap leading-relaxed">
+                                  {note.content}
+                                </div>
+                              )}
+                            </>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>
