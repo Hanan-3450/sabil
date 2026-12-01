@@ -1,0 +1,17 @@
+{
+  "name": "Sabil — Islamic Ders Learning",
+  "short_name": "Sabil",
+  "description": "Self-paced Islamic ders study platform with Kitab PDFs, audio tracks, and notes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#0227a1",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
