@@ -37,6 +37,7 @@ jobs:
           VITE_API_URL: https://sabil.ethiodeploy.app
         run: |
           npm run build
+          if [ ! -d "android" ]; then npx cap add android; fi
           npx cap sync android
 
       - name: Build Android Debug APK
