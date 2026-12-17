@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import helmet from "helmet";
+import helmetModule from "helmet";
 import cookieParser from "cookie-parser";
 import { prisma, disconnectPrisma } from "./lib/prisma.js";
 import { ensureBucketExists } from "./lib/s3.js";
@@ -13,6 +13,10 @@ import notesRouter from "./routes/notes.js";
 import dashboardRouter from "./routes/dashboard.js";
 import learnRouter from "./routes/learn.js";
 
+const helmet =
+  (helmetModule as unknown as { default?: (options?: Record<string, unknown>) => express.RequestHandler })
+    .default ??
+  (helmetModule as unknown as (options?: Record<string, unknown>) => express.RequestHandler);
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
