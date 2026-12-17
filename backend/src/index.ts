@@ -83,22 +83,28 @@ app.get("/api/health", async (_req, res) => {
   }
 });
 
-const server = app.listen(PORT, "0.0.0.0", async () => {
-  console.log(`Sabil API listening on http://0.0.0.0:${PORT}`);
-  try {
-    await ensureBucketExists();
-  } catch (err) {
-    console.warn("S3 bucket check skipped/failed:", err);
-  }
-});
-
-const shutdown = async (signal: string) => {
-  console.log(`Received ${signal}. Shutting down gracefully...`);
-  server.close(async () => {
-    await disconnectPrisma();
-    process.exit(0);
+// Run the traditional server only during local development
+if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+  const server = app.listen(PORT, "0.0.0.0", async () => {
+    console.log(`Sabil API listening on http://0.0.0.0:${PORT}`);
+    try {
+      await ensureBucketExists();
+    } catch (err) {
+      console.warn("S3 bucket check skipped/failed:", err);
+    }
   });
-};
 
-process.on("SIGTERM", () => shutdown("SIGTERM"));
-process.on("SIGINT", () => shutdown("SIGINT"));
+  const shutdown = async (signal: string) => {
+    console.log(`Received ${signal}. Shutting down gracefully...`);
+    server.close(async () => {
+      await disconnectPrisma();
+      process.exit(0);
+    });
+  };
+
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
+  process.on("SIGINT", () => shutdown("SIGINT"));
+}
+
+// Export the Express app for Vercel
+export default app;
