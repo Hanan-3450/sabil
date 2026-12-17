@@ -13,17 +13,35 @@ export async function presignAndUpload(
   const contentType = file.type || fallbackType;
   const token = getToken();
 
-  const url = `${API_BASE_URL}/api/uploads/direct?kind=${encodeURIComponent(
-    kind
-  )}&fileName=${encodeURIComponent(file.name)}&fileSizeBytes=${file.size}`;
+  // 1. Request a presigned upload URL from your backend (< 1 KB JSON)
+  const presignRes = await fetch(`${API_BASE_URL}/api/uploads/presign`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({
+      kind,
+      fileName: file.name,
+      contentType,
+      fileSizeBytes: file.size,
+    }),
+  });
 
-  const key = await new Promise<string>((resolve, reject) => {
+  const presignData = await presignRes.json().catch(() => ({}));
+  if (!presignRes.ok || !presignData.uploadUrl || !presignData.key) {
+    throw new Error(
+      presignData.error || `Could not prepare upload (${presignRes.status})`
+    );
+  }
+
+  const { uploadUrl, key } = presignData as { uploadUrl: string; key: string };
+
+  // 2. Upload the file directly to Backblaze B2 / S3 with progress tracking
+  await new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", url);
+    xhr.open("PUT", uploadUrl);
     xhr.setRequestHeader("Content-Type", contentType);
-    if (token) {
-      xhr.setRequestHeader("Authorization", `Bearer ${token}`);
-    }
 
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) {
@@ -32,19 +50,11 @@ export async function presignAndUpload(
     };
 
     xhr.onload = () => {
-      const data = (() => {
-        try {
-          return JSON.parse(xhr.responseText);
-        } catch {
-          return {};
-        }
-      })();
-
-      if (xhr.status >= 200 && xhr.status < 300 && data.key) {
+      if (xhr.status >= 200 && xhr.status < 300) {
         onProgress(100);
-        resolve(data.key);
+        resolve();
       } else {
-        reject(new Error(data.error || `Upload failed (${xhr.status})`));
+        reject(new Error(`Storage upload failed (${xhr.status})`));
       }
     };
 
