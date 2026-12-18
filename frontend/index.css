@@ -5,6 +5,126 @@
   --font-sans: "Roboto Serif", Georgia, Cambria, "Times New Roman", serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
 }
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Roboto Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
+
+  /* Custom Brand Palette */
+  --color-sage: #8CA98C;
+  --color-plum: #7A2E6F;
+  --color-ink: #1A241A;
+  --color-ink-dark: #0D120E;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+
+  /* Light Mode: Soft Sage-Tinted Mist with Plum & Sage Glows */
+  body {
+    background-color: #F4F7F4;
+    background-image:
+      /* Sparkling Star Dots */
+      radial-gradient(1.5px 1.5px at 18% 22%, rgba(122, 46, 111, 0.45) 50%, transparent 100%),
+      radial-gradient(2px 2px at 72% 18%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 84% 64%, rgba(122, 46, 111, 0.35) 50%, transparent 100%),
+      radial-gradient(2px 2px at 28% 78%, rgba(140, 169, 140, 0.75) 50%, transparent 100%),
+      /* Ambient Color Orbs */
+      radial-gradient(at 10% 10%, rgba(140, 169, 140, 0.42) 0px, transparent 50%),
+      radial-gradient(at 90% 15%, rgba(122, 46, 111, 0.16) 0px, transparent 48%),
+      radial-gradient(at 80% 85%, rgba(140, 169, 140, 0.35) 0px, transparent 52%),
+      radial-gradient(at 20% 88%, rgba(122, 46, 111, 0.12) 0px, transparent 48%);
+    background-attachment: fixed;
+  }
+
+  /* Dark Mode: Deep Obsidian Sage with Luminous Plum & Sage Orbs */
+  .dark body {
+    background-color: #0D120E;
+    background-image:
+      /* Sparkling Star Dots */
+      radial-gradient(1.5px 1.5px at 18% 22%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+      radial-gradient(2px 2px at 72% 18%, rgba(140, 169, 140, 0.75) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 84% 64%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+      radial-gradient(2px 2px at 28% 78%, rgba(214, 138, 203, 0.6) 50%, transparent 100%),
+      /* Ambient Color Orbs */
+      radial-gradient(at 12% 10%, rgba(140, 169, 140, 0.24) 0px, transparent 48%),
+      radial-gradient(at 88% 18%, rgba(122, 46, 111, 0.34) 0px, transparent 52%),
+      radial-gradient(at 78% 88%, rgba(140, 169, 140, 0.18) 0px, transparent 50%),
+      radial-gradient(at 18% 85%, rgba(122, 46, 111, 0.22) 0px, transparent 48%);
+    background-attachment: fixed;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+}
+
+/* Reusable Glassy & Sparkling Components */
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border transition-all duration-300;
+    background: rgba(255, 255, 255, 0.58);
+    border-color: rgba(140, 169, 140, 0.42);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+      0 8px 32px rgba(26, 36, 26, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .dark .glass-card {
+    background: rgba(20, 28, 22, 0.55);
+    border-color: rgba(140, 169, 140, 0.24);
+    box-shadow:
+      0 10px 36px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  /* Shimmer Sweep across Glass Cards on Hover */
+  .glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 55%;
+    background: linear-gradient(
+      115deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      rgba(140, 169, 140, 0.22),
+      transparent
+    );
+    transform: translateX(-180%) skewX(-22deg);
+    transition: transform 0.85s ease;
+    pointer-events: none;
+  }
+
+  .glass-card:hover::after {
+    transform: translateX(320%) skewX(-22deg);
+  }
+
+  /* Sparkling Primary Plum Button */
+  .sparkle-btn {
+    @apply relative overflow-hidden rounded-xl font-medium text-white transition-all duration-200;
+    background: linear-gradient(135deg, #7A2E6F 0%, #963B89 100%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+      0 4px 18px rgba(122, 46, 111, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .sparkle-btn:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 6px 24px rgba(122, 46, 111, 0.5),
+      0 0 16px rgba(140, 169, 140, 0.45);
+  }
+}
 
 @layer base {
   html,

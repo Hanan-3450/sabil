@@ -36,7 +36,7 @@ export function LoginPage() {
         <ThemeToggle />
       </div>
 
-      <div className="max-w-md w-full mx-auto rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-6 sm:p-7 space-y-5 my-8">
+      <div className="max-w-md w-full mx-auto rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-6 sm:p-7 space-y-5 my-8">
         <div>
           <h1 className="text-xl font-semibold">Sign in</h1>
           <p className="text-xs text-[#57534E] dark:text-[#9CA89C] mt-1">
@@ -59,7 +59,7 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="student@example.com"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-sm focus:outline-none focus:border-[#1F2A1F] dark:focus:border-[#9DB89D]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-sm focus:outline-none focus:border-[#1A241A] dark:focus:border-[#9DB89D]"
             />
           </div>
 
@@ -71,14 +71,14 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-sm focus:outline-none focus:border-[#1F2A1F] dark:focus:border-[#9DB89D]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-sm focus:outline-none focus:border-[#1A241A] dark:focus:border-[#9DB89D]"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] disabled:opacity-60 text-white text-sm font-medium transition-colors cursor-pointer"
+            className="w-full py-2.5 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] disabled:opacity-60 text-white text-sm font-medium transition-colors cursor-pointer"
           >
             {submitting ? "Signing in..." : "Sign in"}
           </button>
@@ -88,7 +88,7 @@ export function LoginPage() {
           New to Sabil?{" "}
           <Link
             to="/register"
-            className="text-[#1F2A1F] dark:text-[#9DB89D] font-medium hover:underline"
+            className="text-[#1A241A] dark:text-[#9DB89D] font-medium hover:underline"
           >
             Create an account
           </Link>

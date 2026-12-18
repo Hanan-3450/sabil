@@ -43,7 +43,7 @@ export function AppShell() {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-[#1F2A1F]/8 dark:bg-[#1F2A1F] text-[#1F2A1F] dark:text-[#9DB89D] border border-[#1F2A1F]/20 dark:border-[#3A4D3A]"
+                    ? "bg-[#1A241A]/8 dark:bg-[#1A241A] text-[#1A241A] dark:text-[#9DB89D] border border-[#1A241A]/20 dark:border-[#3A4D3A]"
                     : "text-[#57534E] dark:text-[#9CA89C] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4] border border-transparent"
                 }`
               }
@@ -81,7 +81,7 @@ export function AppShell() {
   return (
     <div className="min-h-screen flex bg-[#FAF8F5] dark:bg-[#0B0F0D]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 border-r border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] sticky top-0 h-screen">
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] sticky top-0 h-screen">
         <SidebarContent />
       </aside>
 
@@ -95,7 +95,7 @@ export function AppShell() {
 
       {/* Mobile Drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#161D17] border-r border-[#E7E5E4] dark:border-[#2A362A] transform transition-transform duration-200 lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] border-r border-[#E7E5E4] dark:border-[#2A362A] transform transition-transform duration-200 lg:hidden ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

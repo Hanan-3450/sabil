@@ -456,8 +456,8 @@ export function SettingsPage() {
             onClick={() => setTab(t.id as typeof tab)}
             className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
               tab === t.id
-                ? "bg-[#1F2A1F] dark:bg-[#2F402F] text-white"
-                : "bg-white dark:bg-[#161D17] border border-[#E7E5E4] dark:border-[#2A362A] text-[#57534E] dark:text-[#9CA89C] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4]"
+                ? "bg-[#1A241A] dark:bg-[#2F402F] text-white"
+                : "bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] border border-[#E7E5E4] dark:border-[#2A362A] text-[#57534E] dark:text-[#9CA89C] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4]"
             }`}
           >
             {t.label}
@@ -472,7 +472,7 @@ export function SettingsPage() {
       )}
 
       {notice && (
-        <div className="p-3.5 rounded-lg border border-[#1F2A1F]/20 dark:border-[#3A4D3A] bg-[#1F2A1F]/8 dark:bg-[#1F2A1F] text-xs text-[#1F2A1F] dark:text-[#9DB89D] flex items-center gap-2">
+        <div className="p-3.5 rounded-lg border border-[#1A241A]/20 dark:border-[#3A4D3A] bg-[#1A241A]/8 dark:bg-[#1A241A] text-xs text-[#1A241A] dark:text-[#9DB89D] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{notice}</span>
         </div>
@@ -483,10 +483,10 @@ export function SettingsPage() {
         <div className="space-y-6">
           <form
             onSubmit={handleCreateKitab}
-            className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-5 space-y-4"
+            className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-4"
           >
             <div className="flex items-center gap-2">
-              <BookPlus className="w-4 h-4 text-[#1F2A1F] dark:text-[#9DB89D]" />
+              <BookPlus className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D]" />
               <h2 className="font-semibold text-sm">Add New Kitab</h2>
             </div>
 
@@ -553,7 +553,7 @@ export function SettingsPage() {
               <button
                 type="submit"
                 disabled={creatingKitab || categories.length === 0}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] disabled:opacity-60 text-white text-sm font-medium cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] disabled:opacity-60 text-white text-sm font-medium cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>{creatingKitab ? "Creating..." : "Create Kitab"}</span>
@@ -562,7 +562,7 @@ export function SettingsPage() {
           </form>
 
           {kitabs.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-8 text-center text-xs text-[#57534E] dark:text-[#9CA89C]">
+            <div className="rounded-xl border border-dashed border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-8 text-center text-xs text-[#57534E] dark:text-[#9CA89C]">
               No Kitabs yet. Create one above to upload its PDF and audio tracks.
             </div>
           ) : (
@@ -575,7 +575,7 @@ export function SettingsPage() {
                 return (
                   <div
                     key={kitab.id}
-                    className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-5 space-y-4"
+                    className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-4"
                   >
                     {editingKitabId === kitab.id ? (
                       <form
@@ -621,7 +621,7 @@ export function SettingsPage() {
                         <div className="flex gap-2">
                           <button
                             type="submit"
-                            className="px-3 py-1.5 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
                           >
                             Save changes
                           </button>
@@ -637,7 +637,7 @@ export function SettingsPage() {
                     ) : (
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#1F2A1F]/8 dark:bg-[#1F2A1F] text-[#1F2A1F] dark:text-[#9DB89D] border border-[#1F2A1F]/15 dark:border-[#3A4D3A]">
+                          <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#1A241A]/8 dark:bg-[#1A241A] text-[#1A241A] dark:text-[#9DB89D] border border-[#1A241A]/15 dark:border-[#3A4D3A]">
                             {kitab.category.name}
                           </span>
                           <h3 className="text-lg font-semibold mt-1.5">
@@ -658,7 +658,7 @@ export function SettingsPage() {
                         <div className="flex items-center gap-1 shrink-0">
                           <button
                             onClick={() => startEditKitab(kitab)}
-                            className="p-2 rounded-lg text-[#57534E] dark:text-[#9CA89C] hover:text-[#1F2A1F] dark:hover:text-[#B6CEB6] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] cursor-pointer"
+                            className="p-2 rounded-lg text-[#57534E] dark:text-[#9CA89C] hover:text-[#1A241A] dark:hover:text-[#B6CEB6] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] cursor-pointer"
                             title="Edit Kitab"
                           >
                             <Pencil className="w-4 h-4" />
@@ -679,10 +679,10 @@ export function SettingsPage() {
                       <div className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] p-3.5 space-y-2.5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2 text-xs font-medium">
-                            <FileText className="w-4 h-4 text-[#1F2A1F] dark:text-[#9DB89D]" />
+                            <FileText className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D]" />
                             <span>Kitab PDF</span>
                           </div>
-                          <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#161D17] border border-[#E7E5E4] dark:border-[#2A362A] text-xs font-medium hover:border-[#1F2A1F] cursor-pointer">
+                          <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] border border-[#E7E5E4] dark:border-[#2A362A] text-xs font-medium hover:border-[#1A241A] cursor-pointer">
                             <Upload className="w-3.5 h-3.5" />
                             <span>{kitab.pdfKey ? "Replace" : "Upload PDF"}</span>
                             <input
@@ -706,7 +706,7 @@ export function SettingsPage() {
                             </div>
                             <div className="h-1.5 rounded-full bg-[#E7E5E4] dark:bg-[#2A362A] overflow-hidden">
                               <div
-                                className="h-full bg-[#1F2A1F] dark:bg-[#9DB89D] transition-all"
+                                className="h-full bg-[#1A241A] dark:bg-[#9DB89D] transition-all"
                                 style={{ width: `${pdfPct}%` }}
                               />
                             </div>
@@ -725,10 +725,10 @@ export function SettingsPage() {
                       <div className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] p-3.5 space-y-2.5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2 text-xs font-medium">
-                            <Music className="w-4 h-4 text-[#1F2A1F] dark:text-[#9DB89D]" />
+                            <Music className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D]" />
                             <span>Audio ({kitab.audioTracks.length})</span>
                           </div>
-                          <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#161D17] border border-[#E7E5E4] dark:border-[#2A362A] text-xs font-medium hover:border-[#1F2A1F] cursor-pointer">
+                          <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] border border-[#E7E5E4] dark:border-[#2A362A] text-xs font-medium hover:border-[#1A241A] cursor-pointer">
                             <Upload className="w-3.5 h-3.5" />
                             <span>Add Audio</span>
                             <input
@@ -757,7 +757,7 @@ export function SettingsPage() {
                             </div>
                             <div className="h-1.5 rounded-full bg-[#E7E5E4] dark:bg-[#2A362A] overflow-hidden">
                               <div
-                                className="h-full bg-[#1F2A1F] dark:bg-[#9DB89D] transition-all"
+                                className="h-full bg-[#1A241A] dark:bg-[#9DB89D] transition-all"
                                 style={{ width: `${audioUploadState.percent}%` }}
                               />
                             </div>
@@ -778,7 +778,7 @@ export function SettingsPage() {
                             className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#0B0F0D] text-xs"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="font-semibold text-[#1F2A1F] dark:text-[#9DB89D] shrink-0">
+                              <span className="font-semibold text-[#1A241A] dark:text-[#9DB89D] shrink-0">
                                 #{track.trackNumber}
                               </span>
                               <span className="truncate">{track.title}</span>
@@ -810,10 +810,10 @@ export function SettingsPage() {
         <div className="space-y-6">
           <form
             onSubmit={handleCreateCategory}
-            className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-5 space-y-4"
+            className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-4"
           >
             <div className="flex items-center gap-2">
-              <FolderPlus className="w-4 h-4 text-[#1F2A1F] dark:text-[#9DB89D]" />
+              <FolderPlus className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D]" />
               <h2 className="font-semibold text-sm">New Category</h2>
             </div>
 
@@ -861,7 +861,7 @@ export function SettingsPage() {
               <button
                 type="submit"
                 disabled={creatingCat}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] disabled:opacity-60 text-white text-sm font-medium cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] disabled:opacity-60 text-white text-sm font-medium cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>{creatingCat ? "Adding..." : "Add Category"}</span>
@@ -873,7 +873,7 @@ export function SettingsPage() {
             {categories.map((cat) => (
               <div
                 key={cat.id}
-                className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-4"
+                className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-4"
               >
                 {editingCatId === cat.id ? (
                   <form
@@ -907,7 +907,7 @@ export function SettingsPage() {
                     <div className="flex gap-2">
                       <button
                         type="submit"
-                        className="px-3 py-1 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
+                        className="px-3 py-1 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
                       >
                         Save
                       </button>
@@ -926,7 +926,7 @@ export function SettingsPage() {
                       <div className="flex items-baseline gap-2">
                         <h3 className="font-semibold text-sm">{cat.name}</h3>
                         {cat.arabicName && (
-                          <span className="font-arabic text-base text-[#1F2A1F] dark:text-[#9DB89D]">
+                          <span className="font-arabic text-base text-[#1A241A] dark:text-[#9DB89D]">
                             {cat.arabicName}
                           </span>
                         )}
@@ -942,7 +942,7 @@ export function SettingsPage() {
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={() => startEditCategory(cat)}
-                        className="p-1.5 text-[#57534E] hover:text-[#1F2A1F] dark:hover:text-[#B6CEB6] cursor-pointer"
+                        className="p-1.5 text-[#57534E] hover:text-[#1A241A] dark:hover:text-[#B6CEB6] cursor-pointer"
                         title="Edit category"
                       >
                         <Pencil className="w-4 h-4" />
@@ -965,7 +965,7 @@ export function SettingsPage() {
 
       {/* TAB 3: ACCOUNT */}
       {tab === "account" && (
-        <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-5 space-y-4 max-w-lg">
+        <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-4 max-w-lg">
           <h2 className="font-semibold text-base">Account & Theme</h2>
           <div className="text-xs space-y-1.5">
             <p>

@@ -6,13 +6,13 @@ export function BrandLogo({ size = "md" }: { size?: "sm" | "md" }) {
       <div
         className={`${
           size === "sm" ? "w-9 h-9" : "w-10 h-10"
-        } rounded-lg bg-[#1F2A1F]/8 dark:bg-[#1F2A1F] border border-[#1F2A1F]/20 dark:border-[#3A4D3A] flex items-center justify-center shrink-0`}
+        } rounded-lg bg-[#1A241A]/8 dark:bg-[#1A241A] border border-[#1A241A]/20 dark:border-[#3A4D3A] flex items-center justify-center shrink-0`}
       >
-        <BookOpen className="w-5 h-5 text-[#1F2A1F] dark:text-[#9DB89D]" />
+        <BookOpen className="w-5 h-5 text-[#1A241A] dark:text-[#9DB89D]" />
       </div>
       <div className="leading-none">
         <div
-          className={`font-arabic font-bold text-[#1F2A1F] dark:text-[#9DB89D] ${
+          className={`font-arabic font-bold text-[#1A241A] dark:text-[#9DB89D] ${
             size === "sm" ? "text-xl" : "text-2xl"
           }`}
         >
