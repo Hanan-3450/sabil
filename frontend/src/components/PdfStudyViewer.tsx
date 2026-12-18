@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useMemo ,  useState, type FormEvent } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -52,6 +52,17 @@ export function PdfStudyViewer({
   const [showPinForm, setShowPinForm] = useState(false);
   const [savingPin, setSavingPin] = useState(false);
 
+  const documentOptions = useMemo(
+    () => ({
+      cMapUrl: `https://unpkg.com/pdfjs-dist@${pdfjs.version}/cmaps/`,
+      cMapPacked: true,
+      standardFontDataUrl: `https://unpkg.com/pdfjs-dist@${pdfjs.version}/standard_fonts/`,
+      disableRange: true,
+      disableStream: true,
+    }),
+    []
+  );
+  
   useEffect(() => {
     const startPage = bookmark?.pageNumber || 1;
     setNumPages(0);
@@ -277,6 +288,7 @@ export function PdfStudyViewer({
           <Document
             key={pdfUrl}
             file={pdfUrl}
+            options={documentOptions}
             onLoadSuccess={({ numPages: total }) => {
               setNumPages(total);
               const target = Math.min(bookmark?.pageNumber || 1, total);
