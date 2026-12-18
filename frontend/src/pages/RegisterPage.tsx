@@ -72,7 +72,7 @@ export function RegisterPage() {
               minLength={2}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Abdullah Ahmed"
+              placeholder="Yusra"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#0F5C4C]/15 dark:border-[#E2B96F]/20 bg-white/65 dark:bg-white/5 backdrop-blur-md text-sm transition-colors focus:outline-none focus:border-[#0F5C4C] dark:focus:border-[#2BB896]"
             />
           </div>
