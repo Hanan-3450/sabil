@@ -36,10 +36,10 @@ export function LoginPage() {
         <ThemeToggle />
       </div>
 
-      <div className="max-w-md w-full mx-auto rounded-2xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-6 sm:p-7 space-y-5 my-8">
+      <div className="max-w-md w-full mx-auto rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-6 sm:p-7 space-y-5 my-8">
         <div>
           <h1 className="text-xl font-semibold">Sign in</h1>
-          <p className="text-xs text-[#57534E] dark:text-[#9CA3AF] mt-1">
+          <p className="text-xs text-[#57534E] dark:text-[#9CA89C] mt-1">
             Continue to your study library.
           </p>
         </div>
@@ -59,7 +59,7 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="student@example.com"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417] text-sm focus:outline-none focus:border-[#0227a1] dark:focus:border-[#7C9BFF]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-sm focus:outline-none focus:border-[#1F2A1F] dark:focus:border-[#9DB89D]"
             />
           </div>
 
@@ -71,31 +71,31 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417] text-sm focus:outline-none focus:border-[#0227a1] dark:focus:border-[#7C9BFF]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-sm focus:outline-none focus:border-[#1F2A1F] dark:focus:border-[#9DB89D]"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 rounded-lg bg-[#0227a1] hover:bg-[#011d7a] disabled:opacity-60 text-white text-sm font-medium transition-colors cursor-pointer"
+            className="w-full py-2.5 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] disabled:opacity-60 text-white text-sm font-medium transition-colors cursor-pointer"
           >
             {submitting ? "Signing in..." : "Sign in"}
           </button>
         </form>
 
-        <p className="text-xs text-center text-[#57534E] dark:text-[#9CA3AF]">
+        <p className="text-xs text-center text-[#57534E] dark:text-[#9CA89C]">
           New to Sabil?{" "}
           <Link
             to="/register"
-            className="text-[#0227a1] dark:text-[#7C9BFF] font-medium hover:underline"
+            className="text-[#1F2A1F] dark:text-[#9DB89D] font-medium hover:underline"
           >
             Create an account
           </Link>
         </p>
       </div>
 
-      <div className="text-center text-xs text-[#57534E] dark:text-[#9CA3AF]">
+      <div className="text-center text-xs text-[#57534E] dark:text-[#9CA89C]">
         <Link to="/" className="hover:underline">
           ← Back to home
         </Link>

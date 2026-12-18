@@ -27,7 +27,7 @@ export function AppShell() {
           <BrandLogo size="sm" />
           <button
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg text-[#57534E] dark:text-[#9CA3AF] hover:bg-[#FAF8F5] dark:hover:bg-[#121417] cursor-pointer"
+            className="lg:hidden p-1.5 rounded-lg text-[#57534E] dark:text-[#9CA89C] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] cursor-pointer"
             aria-label="Close menu"
           >
             <X className="w-5 h-5" />
@@ -43,8 +43,8 @@ export function AppShell() {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-[#0227a1]/8 dark:bg-[#0227a1]/30 text-[#0227a1] dark:text-[#7C9BFF] border border-[#0227a1]/20 dark:border-[#7C9BFF]/30"
-                    : "text-[#57534E] dark:text-[#9CA3AF] hover:bg-[#FAF8F5] dark:hover:bg-[#121417] hover:text-[#1C1917] dark:hover:text-[#ECEAE4] border border-transparent"
+                    ? "bg-[#1F2A1F]/8 dark:bg-[#1F2A1F] text-[#1F2A1F] dark:text-[#9DB89D] border border-[#1F2A1F]/20 dark:border-[#3A4D3A]"
+                    : "text-[#57534E] dark:text-[#9CA89C] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4] border border-transparent"
                 }`
               }
             >
@@ -55,10 +55,10 @@ export function AppShell() {
         </nav>
       </div>
 
-      <div className="pt-4 border-t border-[#E7E5E4] dark:border-[#2A2E35] space-y-3">
+      <div className="pt-4 border-t border-[#E7E5E4] dark:border-[#2A362A] space-y-3">
         <div className="px-2">
           <p className="text-sm font-medium truncate">{user?.name}</p>
-          <p className="text-xs text-[#57534E] dark:text-[#9CA3AF] truncate">
+          <p className="text-xs text-[#57534E] dark:text-[#9CA89C] truncate">
             {user?.email}
           </p>
         </div>
@@ -67,7 +67,7 @@ export function AppShell() {
           <ThemeToggle showLabel />
           <button
             onClick={handleLogout}
-            className="p-2 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] text-[#57534E] dark:text-[#9CA3AF] hover:text-red-600 dark:hover:text-red-400 hover:bg-[#FAF8F5] dark:hover:bg-[#121417] transition-colors cursor-pointer"
+            className="p-2 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] text-[#57534E] dark:text-[#9CA89C] hover:text-red-600 dark:hover:text-red-400 hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] transition-colors cursor-pointer"
             title="Sign out"
             aria-label="Sign out"
           >
@@ -79,9 +79,9 @@ export function AppShell() {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#FAF8F5] dark:bg-[#121417]">
+    <div className="min-h-screen flex bg-[#FAF8F5] dark:bg-[#0B0F0D]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 border-r border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] sticky top-0 h-screen">
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] sticky top-0 h-screen">
         <SidebarContent />
       </aside>
 
@@ -95,7 +95,7 @@ export function AppShell() {
 
       {/* Mobile Drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#1A1D21] border-r border-[#E7E5E4] dark:border-[#2A2E35] transform transition-transform duration-200 lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#161D17] border-r border-[#E7E5E4] dark:border-[#2A362A] transform transition-transform duration-200 lg:hidden ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -104,10 +104,10 @@ export function AppShell() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b border-[#E7E5E4] dark:border-[#2A2E35] bg-white/95 dark:bg-[#1A1D21]/95 backdrop-blur-sm">
+        <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b border-[#E7E5E4] dark:border-[#2A362A] bg-white/95 dark:bg-[#161D17]/95 backdrop-blur-sm">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="p-2 -ml-2 rounded-lg text-[#1C1917] dark:text-[#ECEAE4] hover:bg-[#FAF8F5] dark:hover:bg-[#121417] cursor-pointer"
+            className="p-2 -ml-2 rounded-lg text-[#0B0F0D] dark:text-[#ECEAE4] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] cursor-pointer"
             aria-label="Open navigation menu"
           >
             <Menu className="w-5 h-5" />

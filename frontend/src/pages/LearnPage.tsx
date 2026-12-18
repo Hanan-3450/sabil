@@ -321,7 +321,7 @@ export function LearnPage() {
 
   if (loadingInit) {
     return (
-      <div className="text-sm text-[#57534E] dark:text-[#9CA3AF]">
+      <div className="text-sm text-[#57534E] dark:text-[#9CA89C]">
         Loading workspace...
       </div>
     );
@@ -330,12 +330,12 @@ export function LearnPage() {
   return (
     <div className="space-y-5">
       {/* Selector Bar */}
-      <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-4">
+      <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Link
               to="/dashboard"
-              className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] hover:bg-[#FAF8F5] dark:hover:bg-[#121417]"
+              className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D]"
               title="Back to Dashboard"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -344,7 +344,7 @@ export function LearnPage() {
               <h1 className="text-lg font-semibold leading-tight">
                 {kitab ? kitab.title : "Learning Workspace"}
               </h1>
-              <p className="text-xs text-[#57534E] dark:text-[#9CA3AF]">
+              <p className="text-xs text-[#57534E] dark:text-[#9CA89C]">
                 {kitab
                   ? `${kitab.category.name}${kitab.author ? ` · ${kitab.author}` : ""}`
                   : "Pick a category and Kitab"}
@@ -356,7 +356,7 @@ export function LearnPage() {
             <select
               value={selectedCatId}
               onChange={(e) => handleCategoryPick(e.target.value)}
-              className="flex-1 sm:flex-none px-3 py-2 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417] text-xs font-medium"
+              className="flex-1 sm:flex-none px-3 py-2 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-xs font-medium"
               aria-label="Select Category"
             >
               <option value="">All Categories</option>
@@ -370,7 +370,7 @@ export function LearnPage() {
             <select
               value={selectedKitabId}
               onChange={(e) => handleKitabPick(e.target.value)}
-              className="flex-1 sm:flex-none min-w-[200px] px-3 py-2 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417] text-xs font-medium"
+              className="flex-1 sm:flex-none min-w-[200px] px-3 py-2 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-xs font-medium"
               aria-label="Select Kitab"
             >
               <option value="">— Select a Kitab —</option>
@@ -394,11 +394,11 @@ export function LearnPage() {
       {!selectedKitabId && (
         <div>
           {allKitabs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-10 text-center space-y-3">
+            <div className="rounded-2xl border border-dashed border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-10 text-center space-y-3">
               <p className="text-sm font-medium">No Kitabs yet</p>
               <Link
                 to="/settings"
-                className="inline-block px-4 py-2 rounded-lg bg-[#0227a1] hover:bg-[#011d7a] text-white text-xs font-medium"
+                className="inline-block px-4 py-2 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium"
               >
                 Add Kitab in Settings
               </Link>
@@ -411,14 +411,14 @@ export function LearnPage() {
                   <button
                     key={k.id}
                     onClick={() => handleKitabPick(k.id)}
-                    className="text-left rounded-xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-4 hover:border-[#0227a1] dark:hover:border-[#7C9BFF] transition-colors space-y-1 cursor-pointer"
+                    className="text-left rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-4 hover:border-[#1F2A1F] dark:hover:border-[#6E8B6E] transition-colors space-y-1 cursor-pointer"
                   >
-                    <span className="text-[11px] font-medium text-[#0227a1] dark:text-[#7C9BFF]">
+                    <span className="text-[11px] font-medium text-[#1F2A1F] dark:text-[#9DB89D]">
                       {cat?.name || "Kitab"}
                     </span>
                     <h3 className="font-semibold text-base">{k.title}</h3>
                     {k.author && (
-                      <p className="text-xs text-[#57534E] dark:text-[#9CA3AF]">
+                      <p className="text-xs text-[#57534E] dark:text-[#9CA89C]">
                         By {k.author}
                       </p>
                     )}
@@ -431,7 +431,7 @@ export function LearnPage() {
       )}
 
       {selectedKitabId && loadingKitab && (
-        <div className="text-sm text-[#57534E] dark:text-[#9CA3AF]">
+        <div className="text-sm text-[#57534E] dark:text-[#9CA89C]">
           Opening Kitab...
         </div>
       )}
@@ -459,8 +459,8 @@ export function LearnPage() {
                 onClick={() => setMobilePane(id as typeof mobilePane)}
                 className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium border cursor-pointer ${
                   mobilePane === id
-                    ? "bg-[#0227a1] text-white border-[#0227a1]"
-                    : "bg-white dark:bg-[#1A1D21] border-[#E7E5E4] dark:border-[#2A2E35]"
+                    ? "bg-[#1F2A1F] dark:bg-[#2F402F] text-white border-[#1F2A1F] dark:border-[#3D523D]"
+                    : "bg-white dark:bg-[#161D17] border-[#E7E5E4] dark:border-[#2A362A]"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -471,11 +471,11 @@ export function LearnPage() {
 
           {/* Audio Player Bar */}
           {activeTrack && (
-            <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-3.5 space-y-2.5">
+            <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <Headphones className="w-4 h-4 text-[#0227a1] dark:text-[#7C9BFF] shrink-0" />
-                  <span className="text-xs font-semibold text-[#0227a1] dark:text-[#7C9BFF] shrink-0">
+                  <Headphones className="w-4 h-4 text-[#1F2A1F] dark:text-[#9DB89D] shrink-0" />
+                  <span className="text-xs font-semibold text-[#1F2A1F] dark:text-[#9DB89D] shrink-0">
                     #{activeTrack.trackNumber}
                   </span>
                   <span className="text-sm font-medium truncate">
@@ -491,8 +491,8 @@ export function LearnPage() {
                       onClick={() => setPlaybackRate(speed)}
                       className={`px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer ${
                         playbackRate === speed
-                          ? "bg-[#0227a1] text-white"
-                          : "bg-[#FAF8F5] dark:bg-[#121417] border border-[#E7E5E4] dark:border-[#2A2E35] text-[#57534E] dark:text-[#9CA3AF]"
+                          ? "bg-[#1F2A1F] dark:bg-[#2F402F] text-white"
+                          : "bg-[#FAF8F5] dark:bg-[#0B0F0D] border border-[#E7E5E4] dark:border-[#2A362A] text-[#57534E] dark:text-[#9CA89C]"
                       }`}
                     >
                       {speed}x
@@ -549,13 +549,13 @@ export function LearnPage() {
               }`}
             >
               {/* Desktop Tab Switcher */}
-              <div className="hidden lg:grid grid-cols-2 gap-2 rounded-xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-1.5">
+              <div className="hidden lg:grid grid-cols-2 gap-2 rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-1.5">
                 <button
                   onClick={() => setRightTab("tracks")}
                   className={`py-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                     rightTab === "tracks"
-                      ? "bg-[#0227a1] text-white"
-                      : "text-[#57534E] dark:text-[#9CA3AF] hover:text-[#1C1917] dark:hover:text-[#ECEAE4]"
+                      ? "bg-[#1F2A1F] dark:bg-[#2F402F] text-white"
+                      : "text-[#57534E] dark:text-[#9CA89C] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4]"
                   }`}
                 >
                   <Headphones className="w-3.5 h-3.5" />
@@ -565,8 +565,8 @@ export function LearnPage() {
                   onClick={() => setRightTab("notes")}
                   className={`py-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                     rightTab === "notes"
-                      ? "bg-[#0227a1] text-white"
-                      : "text-[#57534E] dark:text-[#9CA3AF] hover:text-[#1C1917] dark:hover:text-[#ECEAE4]"
+                      ? "bg-[#1F2A1F] dark:bg-[#2F402F] text-white"
+                      : "text-[#57534E] dark:text-[#9CA89C] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4]"
                   }`}
                 >
                   <NotebookPen className="w-3.5 h-3.5" />
@@ -576,7 +576,7 @@ export function LearnPage() {
 
               {/* AUDIO TRACKS */}
               <div
-                className={`rounded-2xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-4 space-y-3 ${
+                className={`rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-4 space-y-3 ${
                   mobilePane === "tracks" ||
                   (mobilePane !== "notes" && rightTab === "tracks")
                     ? "block"
@@ -585,7 +585,7 @@ export function LearnPage() {
               >
                 <div className="flex items-center justify-between">
                   <h2 className="font-semibold text-sm">Audio Tracks</h2>
-                  <span className="text-xs text-[#57534E] dark:text-[#9CA3AF]">
+                  <span className="text-xs text-[#57534E] dark:text-[#9CA89C]">
                     {
                       kitab.audioTracks.filter((t) => t.status === "FINISHED")
                         .length
@@ -595,7 +595,7 @@ export function LearnPage() {
                 </div>
 
                 {kitab.audioTracks.length === 0 ? (
-                  <p className="text-xs text-[#57534E] dark:text-[#9CA3AF] py-6 text-center">
+                  <p className="text-xs text-[#57534E] dark:text-[#9CA89C] py-6 text-center">
                     No audio tracks yet. Upload them in Settings.
                   </p>
                 ) : (
@@ -607,8 +607,8 @@ export function LearnPage() {
                           key={track.id}
                           className={`rounded-xl border p-3 space-y-2.5 transition-colors ${
                             isActive
-                              ? "border-[#0227a1] dark:border-[#7C9BFF] bg-[#0227a1]/5 dark:bg-[#0227a1]/20"
-                              : "border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417]"
+                              ? "border-[#1F2A1F] dark:border-[#4A634A] bg-[#1F2A1F]/5 dark:bg-[#1F2A1F]/80"
+                              : "border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D]"
                           }`}
                         >
                           <button
@@ -617,7 +617,7 @@ export function LearnPage() {
                             className="w-full text-left flex items-start justify-between gap-2 cursor-pointer"
                           >
                             <div className="min-w-0">
-                              <span className="text-xs font-semibold text-[#0227a1] dark:text-[#7C9BFF]">
+                              <span className="text-xs font-semibold text-[#1F2A1F] dark:text-[#9DB89D]">
                                 Track #{track.trackNumber}
                               </span>
                               <p className="text-sm font-medium truncate">
@@ -625,13 +625,13 @@ export function LearnPage() {
                               </p>
                             </div>
                             {isActive && (
-                              <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-[#0227a1] text-white shrink-0">
+                              <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-[#1F2A1F] dark:bg-[#2F402F] text-white shrink-0">
                                 Playing
                               </span>
                             )}
                           </button>
 
-                          <div className="flex items-center gap-4 pt-1.5 border-t border-[#E7E5E4] dark:border-[#2A2E35] text-xs">
+                          <div className="flex items-center gap-4 pt-1.5 border-t border-[#E7E5E4] dark:border-[#2A362A] text-xs">
                             <label className="inline-flex items-center gap-1.5 cursor-pointer">
                               <input
                                 type="radio"
@@ -643,13 +643,13 @@ export function LearnPage() {
                                     "NOT_FINISHED"
                                   )
                                 }
-                                className="accent-[#0227a1]"
+                                className="accent-[#1F2A1F] dark:accent-[#9DB89D]"
                               />
                               <span
                                 className={
                                   track.status === "NOT_FINISHED"
                                     ? "font-medium"
-                                    : "text-[#57534E] dark:text-[#9CA3AF]"
+                                    : "text-[#57534E] dark:text-[#9CA89C]"
                                 }
                               >
                                 Not Finished
@@ -664,13 +664,13 @@ export function LearnPage() {
                                 onChange={() =>
                                   handleTrackStatusChange(track.id, "FINISHED")
                                 }
-                                className="accent-[#0227a1]"
+                                className="accent-[#1F2A1F] dark:accent-[#9DB89D]"
                               />
                               <span
                                 className={
                                   track.status === "FINISHED"
-                                    ? "font-medium text-[#0227a1] dark:text-[#7C9BFF]"
-                                    : "text-[#57534E] dark:text-[#9CA3AF]"
+                                    ? "font-medium text-[#1F2A1F] dark:text-[#9DB89D]"
+                                    : "text-[#57534E] dark:text-[#9CA89C]"
                                 }
                               >
                                 Finished
@@ -686,7 +686,7 @@ export function LearnPage() {
 
               {/* DERS NOTES (Compact Accordion Rows) */}
               <div
-                className={`rounded-2xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-4 space-y-3 ${
+                className={`rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-4 space-y-3 ${
                   mobilePane === "notes" ||
                   (mobilePane !== "tracks" && rightTab === "notes")
                     ? "block"
@@ -696,14 +696,14 @@ export function LearnPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="font-semibold text-sm">Ders Notes</h2>
-                    <p className="text-[11px] text-[#57534E] dark:text-[#9CA3AF]">
+                    <p className="text-[11px] text-[#57534E] dark:text-[#9CA89C]">
                       {kitab.category.name} → {kitab.title}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowNoteForm((v) => !v)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0227a1] hover:bg-[#011d7a] text-white text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Take Note</span>
@@ -713,7 +713,7 @@ export function LearnPage() {
                 {showNoteForm && (
                   <form
                     onSubmit={handleCreateNote}
-                    className="rounded-xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417] p-3 space-y-2.5"
+                    className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] p-3 space-y-2.5"
                   >
                     <div className="grid grid-cols-3 gap-2">
                       <input
@@ -722,7 +722,7 @@ export function LearnPage() {
                         value={dersTitle}
                         onChange={(e) => setDersTitle(e.target.value)}
                         placeholder="Ders 1"
-                        className="col-span-2 px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs"
+                        className="col-span-2 px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] text-xs"
                       />
                       <input
                         type="number"
@@ -730,7 +730,7 @@ export function LearnPage() {
                         value={dersNumber}
                         onChange={(e) => setDersNumber(e.target.value)}
                         placeholder="#"
-                        className="px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs"
+                        className="px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] text-xs"
                       />
                     </div>
                     <textarea
@@ -739,20 +739,20 @@ export function LearnPage() {
                       value={noteContent}
                       onChange={(e) => setNoteContent(e.target.value)}
                       placeholder="Write your ders notes..."
-                      className="w-full px-2.5 py-2 rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs leading-relaxed"
+                      className="w-full px-2.5 py-2 rounded-md border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] text-xs leading-relaxed"
                     />
                     <div className="flex gap-2">
                       <button
                         type="submit"
                         disabled={savingNote}
-                        className="px-3 py-1.5 rounded-lg bg-[#0227a1] hover:bg-[#011d7a] text-white text-xs font-medium cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
                       >
                         {savingNote ? "Saving..." : "Save Note"}
                       </button>
                       <button
                         type="button"
                         onClick={() => setShowNoteForm(false)}
-                        className="px-3 py-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] text-xs cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] text-xs cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -761,7 +761,7 @@ export function LearnPage() {
                 )}
 
                 {kitab.notes.length === 0 ? (
-                  <p className="text-xs text-[#57534E] dark:text-[#9CA3AF] py-6 text-center">
+                  <p className="text-xs text-[#57534E] dark:text-[#9CA89C] py-6 text-center">
                     No notes yet. Click "Take Note" to start.
                   </p>
                 ) : (
@@ -773,7 +773,7 @@ export function LearnPage() {
                       return (
                         <div
                           key={note.id}
-                          className="rounded-xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417] overflow-hidden"
+                          className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] overflow-hidden"
                         >
                           {isEditing ? (
                             <form
@@ -787,7 +787,7 @@ export function LearnPage() {
                                 onChange={(e) =>
                                   setEditNoteTitle(e.target.value)
                                 }
-                                className="w-full px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs font-medium"
+                                className="w-full px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] text-xs font-medium"
                               />
                               <textarea
                                 required
@@ -796,19 +796,19 @@ export function LearnPage() {
                                 onChange={(e) =>
                                   setEditNoteContent(e.target.value)
                                 }
-                                className="w-full px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs leading-relaxed"
+                                className="w-full px-2.5 py-1.5 rounded-md border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] text-xs leading-relaxed"
                               />
                               <div className="flex gap-2">
                                 <button
                                   type="submit"
-                                  className="px-2.5 py-1 rounded bg-[#0227a1] text-white text-xs cursor-pointer"
+                                  className="px-2.5 py-1 rounded bg-[#1F2A1F] dark:bg-[#2F402F] text-white text-xs cursor-pointer"
                                 >
                                   Save
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setEditingNoteId(null)}
-                                  className="px-2.5 py-1 rounded border border-[#E7E5E4] dark:border-[#2A2E35] text-xs cursor-pointer"
+                                  className="px-2.5 py-1 rounded border border-[#E7E5E4] dark:border-[#2A362A] text-xs cursor-pointer"
                                 >
                                   Cancel
                                 </button>
@@ -830,16 +830,16 @@ export function LearnPage() {
                               >
                                 <div className="flex items-center gap-2 min-w-0">
                                   {isExpanded ? (
-                                    <ChevronDown className="w-4 h-4 text-[#0227a1] dark:text-[#7C9BFF] shrink-0" />
+                                    <ChevronDown className="w-4 h-4 text-[#1F2A1F] dark:text-[#9DB89D] shrink-0" />
                                   ) : (
-                                    <ChevronRight className="w-4 h-4 text-[#57534E] dark:text-[#9CA3AF] shrink-0" />
+                                    <ChevronRight className="w-4 h-4 text-[#57534E] dark:text-[#9CA89C] shrink-0" />
                                   )}
                                   <div className="min-w-0">
-                                    <p className="text-xs font-semibold text-[#0227a1] dark:text-[#7C9BFF] truncate">
+                                    <p className="text-xs font-semibold text-[#1F2A1F] dark:text-[#9DB89D] truncate">
                                       {note.dersTitle}
                                     </p>
                                     {!isExpanded && (
-                                      <p className="text-[11px] text-[#57534E] dark:text-[#9CA3AF] truncate">
+                                      <p className="text-[11px] text-[#57534E] dark:text-[#9CA89C] truncate">
                                         {note.content}
                                       </p>
                                     )}
@@ -861,7 +861,7 @@ export function LearnPage() {
                                       setEditNoteTitle(note.dersTitle);
                                       setEditNoteContent(note.content);
                                     }}
-                                    className="p-1 text-[#57534E] hover:text-[#0227a1] dark:hover:text-[#7C9BFF] cursor-pointer"
+                                    className="p-1 text-[#57534E] hover:text-[#1F2A1F] dark:hover:text-[#B6CEB6] cursor-pointer"
                                     title="Edit note"
                                   >
                                     <Pencil className="w-3.5 h-3.5" />
@@ -878,7 +878,7 @@ export function LearnPage() {
                               </div>
 
                               {isExpanded && (
-                                <div className="px-3.5 pb-3 pt-2 border-t border-[#E7E5E4] dark:border-[#2A2E35] text-xs whitespace-pre-wrap leading-relaxed">
+                                <div className="px-3.5 pb-3 pt-2 border-t border-[#E7E5E4] dark:border-[#2A362A] text-xs whitespace-pre-wrap leading-relaxed">
                                   {note.content}
                                 </div>
                               )}

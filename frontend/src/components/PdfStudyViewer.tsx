@@ -111,9 +111,9 @@ export function PdfStudyViewer({
 
   if (!pdfUrl) {
     return (
-      <div className="rounded-2xl border border-dashed border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-10 text-center space-y-1.5">
+      <div className="rounded-2xl border border-dashed border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] p-10 text-center space-y-1.5">
         <p className="text-sm font-medium">No PDF uploaded yet</p>
-        <p className="text-xs text-[#57534E] dark:text-[#9CA3AF]">
+        <p className="text-xs text-[#57534E] dark:text-[#9CA89C]">
           Upload the Kitab PDF under Settings.
         </p>
       </div>
@@ -121,15 +121,15 @@ export function PdfStudyViewer({
   }
 
   return (
-    <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] flex flex-col overflow-hidden">
+    <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] flex flex-col overflow-hidden">
       {/* Toolbar */}
-      <div className="px-3.5 py-2.5 border-b border-[#E7E5E4] dark:border-[#2A2E35] flex flex-wrap items-center justify-between gap-2 bg-[#FAF8F5] dark:bg-[#121417]">
+      <div className="px-3.5 py-2.5 border-b border-[#E7E5E4] dark:border-[#2A362A] flex flex-wrap items-center justify-between gap-2 bg-[#FAF8F5] dark:bg-[#0B0F0D]">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => goToPage(pageNumber - 1)}
             disabled={pageNumber <= 1}
-            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] disabled:opacity-40 cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] disabled:opacity-40 cursor-pointer"
             title="Previous page"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -144,10 +144,10 @@ export function PdfStudyViewer({
               inputMode="numeric"
               value={pageInput}
               onChange={(e) => setPageInput(e.target.value)}
-              className="w-12 px-2 py-1 text-center rounded-md border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-xs font-medium"
+              className="w-12 px-2 py-1 text-center rounded-md border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] text-xs font-medium"
               aria-label="Page number"
             />
-            <span className="text-[#57534E] dark:text-[#9CA3AF]">
+            <span className="text-[#57534E] dark:text-[#9CA89C]">
               / {numPages || "—"}
             </span>
           </form>
@@ -156,7 +156,7 @@ export function PdfStudyViewer({
             type="button"
             onClick={() => goToPage(pageNumber + 1)}
             disabled={numPages > 0 && pageNumber >= numPages}
-            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] disabled:opacity-40 cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] disabled:opacity-40 cursor-pointer"
             title="Next page"
           >
             <ChevronRight className="w-4 h-4" />
@@ -169,12 +169,12 @@ export function PdfStudyViewer({
             onClick={() =>
               setZoom((z) => Math.max(0.7, Number((z - 0.15).toFixed(2))))
             }
-            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] cursor-pointer"
             title="Zoom out"
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
-          <span className="text-xs text-[#57534E] dark:text-[#9CA3AF] w-10 text-center">
+          <span className="text-xs text-[#57534E] dark:text-[#9CA89C] w-10 text-center">
             {Math.round(zoom * 100)}%
           </span>
           <button
@@ -182,7 +182,7 @@ export function PdfStudyViewer({
             onClick={() =>
               setZoom((z) => Math.min(2.0, Number((z + 0.15).toFixed(2))))
             }
-            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] cursor-pointer"
             title="Zoom in"
           >
             <ZoomIn className="w-3.5 h-3.5" />
@@ -193,8 +193,8 @@ export function PdfStudyViewer({
             onClick={() => setNightPdf((v) => !v)}
             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${
               nightPdf
-                ? "bg-[#0227a1] text-white border-[#0227a1]"
-                : "border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-[#57534E] dark:text-[#9CA3AF]"
+                ? "bg-[#1F2A1F] dark:bg-[#2F402F] text-white border-[#1F2A1F] dark:border-[#3D523D]"
+                : "border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] text-[#57534E] dark:text-[#9CA89C]"
             }`}
             title="Night reading filter"
           >
@@ -205,7 +205,7 @@ export function PdfStudyViewer({
           <button
             type="button"
             onClick={() => setShowPinForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0227a1] hover:bg-[#011d7a] text-white text-xs font-medium cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
             title="Pin current page"
           >
             <Bookmark className="w-3.5 h-3.5" />
@@ -216,7 +216,7 @@ export function PdfStudyViewer({
             href={pdfUrl}
             target="_blank"
             rel="noreferrer"
-            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] text-[#57534E] dark:text-[#9CA3AF] hover:text-[#1C1917]"
+            className="p-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] text-[#57534E] dark:text-[#9CA89C] hover:text-[#0B0F0D]"
             title={`Open ${pdfFileName || "PDF"} in new tab`}
           >
             <ExternalLink className="w-3.5 h-3.5" />
@@ -226,8 +226,8 @@ export function PdfStudyViewer({
 
       {/* Saved Marker Strip */}
       {bookmark && (
-        <div className="px-3.5 py-2 border-b border-[#E7E5E4] dark:border-[#2A2E35] bg-[#0227a1]/8 dark:bg-[#0227a1]/25 flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-[#0227a1] dark:text-[#7C9BFF]">
+        <div className="px-3.5 py-2 border-b border-[#E7E5E4] dark:border-[#2A362A] bg-[#1F2A1F]/8 dark:bg-[#1F2A1F] flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[#1F2A1F] dark:text-[#9DB89D]">
             <Bookmark className="w-3.5 h-3.5 fill-current shrink-0" />
             <span>
               <strong>Marker:</strong> Page {bookmark.pageNumber}
@@ -238,7 +238,7 @@ export function PdfStudyViewer({
             <button
               type="button"
               onClick={() => goToPage(bookmark.pageNumber)}
-              className="font-medium text-[#0227a1] dark:text-[#7C9BFF] hover:underline cursor-pointer shrink-0"
+              className="font-medium text-[#1F2A1F] dark:text-[#9DB89D] hover:underline cursor-pointer shrink-0"
             >
               Jump →
             </button>
@@ -250,26 +250,26 @@ export function PdfStudyViewer({
       {showPinForm && (
         <form
           onSubmit={handlePinSubmit}
-          className="px-3.5 py-2.5 border-b border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] flex flex-wrap items-center gap-2"
+          className="px-3.5 py-2.5 border-b border-[#E7E5E4] dark:border-[#2A362A] bg-white dark:bg-[#161D17] flex flex-wrap items-center gap-2"
         >
           <input
             type="text"
             value={bookmarkLabel}
             onChange={(e) => setBookmarkLabel(e.target.value)}
             placeholder={`Optional note for Page ${pageNumber}`}
-            className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] bg-[#FAF8F5] dark:bg-[#121417] text-xs"
+            className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-xs"
           />
           <button
             type="submit"
             disabled={savingPin}
-            className="px-3 py-1.5 rounded-lg bg-[#0227a1] hover:bg-[#011d7a] text-white text-xs font-medium cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#1F2A1F] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
           >
             {savingPin ? "Saving..." : "Save Marker"}
           </button>
           <button
             type="button"
             onClick={() => setShowPinForm(false)}
-            className="px-2.5 py-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A2E35] text-xs cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] text-xs cursor-pointer"
           >
             Cancel
           </button>
@@ -279,7 +279,7 @@ export function PdfStudyViewer({
       {/* PDF Canvas */}
       <div
         ref={containerRef}
-        className="flex-1 overflow-auto p-3 flex justify-center bg-[#F3F0EA] dark:bg-[#0D0F12] min-h-[480px] max-h-[75vh]"
+        className="flex-1 overflow-auto p-3 flex justify-center bg-[#F3F0EA] dark:bg-[#0B0F0D] min-h-[480px] max-h-[75vh]"
       >
         <div
           className={
@@ -297,7 +297,7 @@ export function PdfStudyViewer({
               setPageInput(String(target));
             }}
             loading={
-              <div className="py-16 text-xs text-[#57534E] dark:text-[#9CA3AF]">
+              <div className="py-16 text-xs text-[#57534E] dark:text-[#9CA89C]">
                 Loading PDF...
               </div>
             }
