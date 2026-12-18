@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -11,16 +11,11 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import { getToken } from "../lib/api";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
   import.meta.url
 ).toString();
-
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:4000"
-).replace(/\/$/, "");
 
 export interface BookmarkInfo {
   pageNumber: number;
@@ -28,7 +23,7 @@ export interface BookmarkInfo {
 }
 
 interface PdfStudyViewerProps {
-  kitabId: string;
+  kitabId?: string;
   pdfUrl: string | null;
   pdfFileName: string | null;
   bookmark: BookmarkInfo | null;
@@ -36,7 +31,6 @@ interface PdfStudyViewerProps {
 }
 
 export function PdfStudyViewer({
-  kitabId,
   pdfUrl,
   pdfFileName,
   bookmark,
@@ -58,17 +52,9 @@ export function PdfStudyViewer({
   const [showPinForm, setShowPinForm] = useState(false);
   const [savingPin, setSavingPin] = useState(false);
 
-  const pdfFileSource = useMemo(() => {
-    if (!pdfUrl) return null;
-    const token = getToken();
-    return {
-      url: `${API_BASE_URL}/api/learn/kitabs/${kitabId}/pdf`,
-      httpHeaders: token ? { Authorization: `Bearer ${token}` } : undefined,
-    };
-  }, [kitabId, pdfUrl]);
-
   useEffect(() => {
     const startPage = bookmark?.pageNumber || 1;
+    setNumPages(0);
     setPageNumber(startPage);
     setPageInput(String(startPage));
     setBookmarkLabel(bookmark?.label || "");
@@ -111,7 +97,7 @@ export function PdfStudyViewer({
     }
   };
 
-  if (!pdfUrl || !pdfFileSource) {
+  if (!pdfUrl) {
     return (
       <div className="rounded-2xl border border-dashed border-[#E7E5E4] dark:border-[#2A2E35] bg-white dark:bg-[#1A1D21] p-10 text-center space-y-1.5">
         <p className="text-sm font-medium">No PDF uploaded yet</p>
@@ -289,13 +275,13 @@ export function PdfStudyViewer({
           }
         >
           <Document
-            file={pdfFileSource}
+            key={pdfUrl}
+            file={pdfUrl}
             onLoadSuccess={({ numPages: total }) => {
               setNumPages(total);
-              if (bookmark?.pageNumber && bookmark.pageNumber <= total) {
-                setPageNumber(bookmark.pageNumber);
-                setPageInput(String(bookmark.pageNumber));
-              }
+              const target = Math.min(bookmark?.pageNumber || 1, total);
+              setPageNumber(target);
+              setPageInput(String(target));
             }}
             loading={
               <div className="py-16 text-xs text-[#57534E] dark:text-[#9CA3AF]">

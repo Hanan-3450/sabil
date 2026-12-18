@@ -63,6 +63,7 @@ router.get("/kitabs/:id", async (req: AuthRequest, res) => {
       }))
     );
 
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
     res.json({
       kitab: {
         id: kitab.id,
@@ -161,7 +162,7 @@ router.put("/kitabs/:id/bookmark", async (req: AuthRequest, res) => {
 });
 
 // GET /api/learn/kitabs/:id/pdf
-// Streams the PDF through our API so inline react-pdf never hits S3 CORS
+// Streams the PDF through our API if ever requested directly (no stale cache)
 router.get("/kitabs/:id/pdf", async (req: AuthRequest, res) => {
   const id = String(req.params.id);
 
@@ -187,7 +188,7 @@ router.get("/kitabs/:id/pdf", async (req: AuthRequest, res) => {
     if (obj.ContentLength) {
       res.setHeader("Content-Length", String(obj.ContentLength));
     }
-    res.setHeader("Cache-Control", "private, max-age=3600");
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
 
     const stream = obj.Body as NodeJS.ReadableStream | undefined;
     if (!stream) {
