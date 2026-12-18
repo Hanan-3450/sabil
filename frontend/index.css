@@ -10,6 +10,23 @@
   html,
   body {
     font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+
+  body {
+    background-image:
+      radial-gradient(at 10% 10%, rgba(244, 215, 212, 0.75) 0px, transparent 50%),
+      radial-gradient(at 90% 15%, rgba(31, 42, 31, 0.08) 0px, transparent 45%),
+      radial-gradient(at 80% 85%, rgba(244, 215, 212, 0.55) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(at 12% 10%, rgba(244, 215, 212, 0.14) 0px, transparent 48%),
+      radial-gradient(at 88% 20%, rgba(31, 42, 31, 0.75) 0px, transparent 55%),
+      radial-gradient(at 75% 88%, rgba(244, 215, 212, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
   }
 
   .font-arabic {
