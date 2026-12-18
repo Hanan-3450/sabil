@@ -43,7 +43,7 @@ export function AppShell() {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-[#1A241A]/8 dark:bg-[#1A241A] text-[#1A241A] dark:text-[#9DB89D] border border-[#1A241A]/20 dark:border-[#3A4D3A]"
+                    ? "bg-[#8CA98C]/20 dark:bg-[#1A241A] text-[#7A2E6F] dark:text-[#8CA98C] border border-[#1A241A]/20 dark:border-[#3A4D3A]"
                     : "text-[#57534E] dark:text-[#9CA89C] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4] border border-transparent"
                 }`
               }
@@ -104,7 +104,7 @@ export function AppShell() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b border-[#E7E5E4] dark:border-[#2A362A] bg-white/95 dark:bg-[#161D17]/95 backdrop-blur-sm">
+        <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 backdrop-blur-xl dark:bg-[#141C16]/60 backdrop-blur-xl backdrop-blur-sm">
           <button
             onClick={() => setSidebarOpen(true)}
             className="p-2 -ml-2 rounded-lg text-[#0B0F0D] dark:text-[#ECEAE4] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] cursor-pointer"

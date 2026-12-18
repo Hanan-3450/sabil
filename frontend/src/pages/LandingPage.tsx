@@ -7,6 +7,7 @@ import {
   Headphones,
   Layers,
   NotebookPen,
+  Sparkles,
 } from "lucide-react";
 import { BrandLogo } from "../components/BrandLogo";
 import { ThemeToggle } from "../components/ThemeToggle";
@@ -24,9 +25,23 @@ export function LandingPage() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Navbar */}
-      <header className="border-b border-[#E7E5E4] dark:border-[#2A362A] bg-white/90 dark:bg-[#161D17]/90 backdrop-blur-sm sticky top-0 z-20">
+    <div className="min-h-screen flex flex-col relative overflow-x-hidden">
+      {/* Decorative Glowing Sage & Plum Ambient Orbs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -top-24 -left-24 h-96 w-96 rounded-full bg-[#8CA98C]/35 dark:bg-[#8CA98C]/20 blur-3xl -z-10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-1/4 -right-24 h-96 w-96 rounded-full bg-[#7A2E6F]/22 dark:bg-[#7A2E6F]/35 blur-3xl -z-10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed bottom-0 left-1/3 h-80 w-80 rounded-full bg-[#8CA98C]/25 dark:bg-[#7A2E6F]/20 blur-3xl -z-10"
+      />
+
+      {/* Frosted Glass Navbar */}
+      <header className="sticky top-0 z-20 border-b border-[#8CA98C]/35 dark:border-[#8CA98C]/20 bg-white/60 dark:bg-[#141C16]/60 backdrop-blur-xl shadow-[0_4px_24px_rgba(122,46,111,0.05)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Link to="/">
             <BrandLogo size="sm" />
@@ -37,7 +52,7 @@ export function LandingPage() {
             {user ? (
               <Link
                 to="/dashboard"
-                className="px-4 py-2 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs sm:text-sm font-medium transition-colors"
+                className="sparkle-btn px-4 py-2 text-xs sm:text-sm"
               >
                 Dashboard
               </Link>
@@ -45,13 +60,13 @@ export function LandingPage() {
               <>
                 <Link
                   to="/login"
-                  className="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#57534E] dark:text-[#9CA89C] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4]"
+                  className="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#465446] dark:text-[#A3B5A3] hover:text-[#7A2E6F] dark:hover:text-[#8CA98C] transition-colors"
                 >
                   Sign in
                 </Link>
                 <Link
                   to="/register"
-                  className="px-3.5 sm:px-4 py-2 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs sm:text-sm font-medium transition-colors"
+                  className="sparkle-btn px-3.5 sm:px-4 py-2 text-xs sm:text-sm"
                 >
                   Get Started
                 </Link>
@@ -62,26 +77,30 @@ export function LandingPage() {
       </header>
 
       <main className="flex-1">
-        {/* Hero: Clean 2-Column Layout */}
+        {/* Hero: Clean 2-Column Glass Layout */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-18 sm:pb-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-block text-xs font-medium px-3 py-1 rounded-full bg-[#1A241A]/8 dark:bg-[#1A241A] text-[#1A241A] dark:text-[#9DB89D] border border-[#1A241A]/15 dark:border-[#3A4D3A]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full bg-[#8CA98C]/25 dark:bg-[#7A2E6F]/30 text-[#7A2E6F] dark:text-[#8CA98C] border border-[#7A2E6F]/25 dark:border-[#8CA98C]/35 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]">
+                <Sparkles className="w-3.5 h-3.5 text-[#7A2E6F] dark:text-[#8CA98C]" />
                 Islamic Ders Study Workspace
               </span>
 
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug">
-                Your Kitab, audio lessons, and notes in one quiet space.
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug text-[#1A241A] dark:text-[#F3F6F3]">
+                Your Kitab, audio lessons, and notes in{" "}
+                <span className="bg-gradient-to-r from-[#7A2E6F] via-[#9B3D8D] to-[#5F825F] dark:from-[#8CA98C] dark:via-[#D68ACB] dark:to-[#8CA98C] bg-clip-text text-transparent">
+                  one quiet space.
+                </span>
               </h1>
 
-              <p className="text-base text-[#57534E] dark:text-[#9CA89C] leading-relaxed max-w-xl">
+              <p className="text-base text-[#465446] dark:text-[#A3B5A3] leading-relaxed max-w-xl">
                 Upload your study PDFs and audio lectures, pin your last page, and keep clear notes for every ders.
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-3">
                 <Link
                   to={user ? "/dashboard" : "/register"}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-sm font-medium transition-colors"
+                  className="sparkle-btn inline-flex items-center gap-2 px-5 py-2.5 text-sm"
                 >
                   <span>{user ? "Open Dashboard" : "Start Studying"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -89,7 +108,7 @@ export function LandingPage() {
                 {!user && (
                   <Link
                     to="/login"
-                    className="px-5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] hover:bg-[#FAF8F5] dark:hover:bg-[#0B0F0D] text-sm font-medium transition-colors"
+                    className="px-5 py-2.5 rounded-xl border border-[#8CA98C]/45 dark:border-[#8CA98C]/30 bg-white/65 dark:bg-[#141C16]/60 backdrop-blur-xl shadow-[0_8px_24px_rgba(122,46,111,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] hover:border-[#7A2E6F]/50 hover:bg-[#8CA98C]/15 dark:hover:bg-[#7A2E6F]/20 text-sm font-medium text-[#7A2E6F] dark:text-[#8CA98C] transition-all"
                   >
                     Sign in
                   </Link>
@@ -97,52 +116,52 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Realistic Study Preview Card */}
+            {/* Realistic Sparkling Glass Study Preview Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#E7E5E4] dark:border-[#2A362A] pb-3">
+              <div className="glass-card p-5 space-y-4 ring-1 ring-[#7A2E6F]/15 dark:ring-[#8CA98C]/20">
+                <div className="flex items-center justify-between border-b border-[#8CA98C]/30 dark:border-[#8CA98C]/20 pb-3">
                   <div>
-                    <p className="text-[11px] font-medium text-[#1A241A] dark:text-[#9DB89D]">
+                    <p className="text-[11px] font-medium text-[#7A2E6F] dark:text-[#8CA98C]">
                       Hadith · Riyad al-Salihin
                     </p>
                     <p className="text-sm font-semibold mt-0.5">
                       Kitab Study Session
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-md bg-[#1A241A]/8 dark:bg-[#1A241A] text-[#1A241A] dark:text-[#9DB89D] font-medium">
+                  <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-[#7A2E6F]/12 dark:bg-[#7A2E6F]/35 text-[#7A2E6F] dark:text-[#F3F6F3] border border-[#7A2E6F]/25 font-medium backdrop-blur-sm">
                     <Bookmark className="w-3 h-3" />
                     Page 24
                   </span>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] px-3 py-2 text-xs">
+                  <div className="flex items-center justify-between rounded-xl border border-[#8CA98C]/35 dark:border-[#8CA98C]/20 bg-white/50 dark:bg-[#0D120E]/55 backdrop-blur-md px-3 py-2 text-xs">
                     <span className="flex items-center gap-2 font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1A241A] dark:text-[#9DB89D]" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#5F825F] dark:text-[#8CA98C]" />
                       Ders 01 — Sincerity of Intention
                     </span>
-                    <span className="text-[#57534E] dark:text-[#9CA89C]">
+                    <span className="text-[#465446] dark:text-[#A3B5A3]">
                       Finished
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-lg border border-[#1A241A]/40 dark:border-[#4A634A] bg-[#1A241A]/5 dark:bg-[#1A241A]/80 px-3 py-2 text-xs">
+                  <div className="flex items-center justify-between rounded-xl border border-[#7A2E6F]/40 dark:border-[#8CA98C]/45 bg-gradient-to-r from-[#7A2E6F]/12 via-[#8CA98C]/15 to-[#7A2E6F]/10 dark:from-[#7A2E6F]/30 dark:to-[#8CA98C]/15 backdrop-blur-md px-3 py-2 text-xs shadow-[0_2px_12px_rgba(122,46,111,0.1)]">
                     <span className="flex items-center gap-2 font-medium">
-                      <Headphones className="w-3.5 h-3.5 text-[#1A241A] dark:text-[#9DB89D]" />
+                      <Headphones className="w-3.5 h-3.5 text-[#7A2E6F] dark:text-[#8CA98C]" />
                       Ders 02 — Patience & Steadfastness
                     </span>
-                    <span className="text-[#1A241A] dark:text-[#9DB89D] font-medium">
+                    <span className="text-[#7A2E6F] dark:text-[#8CA98C] font-semibold">
                       Playing
                     </span>
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] p-3 space-y-1">
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#1A241A] dark:text-[#9DB89D]">
+                <div className="rounded-xl border border-[#8CA98C]/35 dark:border-[#8CA98C]/20 bg-[#8CA98C]/12 dark:bg-[#0D120E]/55 backdrop-blur-md p-3 space-y-1">
+                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#7A2E6F] dark:text-[#8CA98C]">
                     <FileText className="w-3 h-3" />
                     <span>Saved Note · Ders 02</span>
                   </div>
-                  <p className="text-xs text-[#57534E] dark:text-[#9CA89C] leading-relaxed">
+                  <p className="text-xs text-[#465446] dark:text-[#A3B5A3] leading-relaxed">
                     Three levels of sabr mentioned in the commentary; revisit Hadith #27.
                   </p>
                 </div>
@@ -151,29 +170,35 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 3 Core Feature Cards */}
+        {/* 3 Core Feature Glass Cards */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-2">
-              <Layers className="w-5 h-5 text-[#1A241A] dark:text-[#9DB89D]" />
+            <div className="glass-card p-5 space-y-2.5">
+              <div className="w-9 h-9 rounded-xl bg-[#7A2E6F]/12 dark:bg-[#7A2E6F]/30 border border-[#7A2E6F]/25 flex items-center justify-center">
+                <Layers className="w-5 h-5 text-[#7A2E6F] dark:text-[#8CA98C]" />
+              </div>
               <h2 className="font-semibold text-base">Organized Library</h2>
-              <p className="text-xs text-[#57534E] dark:text-[#9CA89C] leading-relaxed">
+              <p className="text-xs text-[#465446] dark:text-[#A3B5A3] leading-relaxed">
                 Group Kitabs by Islamic science or add your own categories anytime.
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-2">
-              <Headphones className="w-5 h-5 text-[#1A241A] dark:text-[#9DB89D]" />
+            <div className="glass-card p-5 space-y-2.5">
+              <div className="w-9 h-9 rounded-xl bg-[#8CA98C]/25 dark:bg-[#8CA98C]/20 border border-[#8CA98C]/40 flex items-center justify-center">
+                <Headphones className="w-5 h-5 text-[#7A2E6F] dark:text-[#8CA98C]" />
+              </div>
               <h2 className="font-semibold text-base">PDF & Audio Together</h2>
-              <p className="text-xs text-[#57534E] dark:text-[#9CA89C] leading-relaxed">
+              <p className="text-xs text-[#465446] dark:text-[#A3B5A3] leading-relaxed">
                 Pin your last PDF page and mark each audio track Finished or Not Finished.
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-2">
-              <NotebookPen className="w-5 h-5 text-[#1A241A] dark:text-[#9DB89D]" />
+            <div className="glass-card p-5 space-y-2.5">
+              <div className="w-9 h-9 rounded-xl bg-[#7A2E6F]/12 dark:bg-[#7A2E6F]/30 border border-[#7A2E6F]/25 flex items-center justify-center">
+                <NotebookPen className="w-5 h-5 text-[#7A2E6F] dark:text-[#8CA98C]" />
+              </div>
               <h2 className="font-semibold text-base">Notes per Ders</h2>
-              <p className="text-xs text-[#57534E] dark:text-[#9CA89C] leading-relaxed">
+              <p className="text-xs text-[#465446] dark:text-[#A3B5A3] leading-relaxed">
                 Save notes for every lesson, cleanly tagged by Category and Kitab.
               </p>
             </div>
@@ -182,22 +207,22 @@ export function LandingPage() {
 
         {/* 5 Included Sciences */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 pb-14">
-          <h2 className="text-base font-semibold mb-3">
+          <h2 className="text-base font-semibold mb-3 text-[#1A241A] dark:text-[#F3F6F3]">
             Default Study Categories
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {CORE_CATEGORIES.map((item) => (
               <div
                 key={item.name}
-                className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-4 space-y-1"
+                className="glass-card p-4 space-y-1 hover:border-[#7A2E6F]/45 dark:hover:border-[#8CA98C]/45"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-semibold text-sm">{item.name}</span>
-                  <span className="font-arabic text-lg text-[#1A241A] dark:text-[#9DB89D]">
+                  <span className="font-arabic text-lg text-[#7A2E6F] dark:text-[#8CA98C]">
                     {item.ar}
                   </span>
                 </div>
-                <p className="text-xs text-[#57534E] dark:text-[#9CA89C]">
+                <p className="text-xs text-[#465446] dark:text-[#A3B5A3]">
                   {item.desc}
                 </p>
               </div>
@@ -206,7 +231,7 @@ export function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-[#E7E5E4] dark:border-[#2A362A] py-5 px-4 text-center text-xs text-[#57534E] dark:text-[#9CA89C]">
+      <footer className="border-t border-[#8CA98C]/30 dark:border-[#8CA98C]/20 bg-white/40 dark:bg-[#141C16]/40 backdrop-blur-md py-5 px-4 text-center text-xs text-[#465446] dark:text-[#A3B5A3]">
         سَبِيل · Sabil Islamic Ders Learning Platform
       </footer>
     </div>

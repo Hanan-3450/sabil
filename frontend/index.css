@@ -4,13 +4,6 @@
 @theme {
   --font-sans: "Roboto Serif", Georgia, Cambria, "Times New Roman", serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
-}
-@import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
-  --font-sans: "Roboto Serif", Georgia, Cambria, "Times New Roman", serif;
-  --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
 
   /* Custom Brand Palette */
   --color-sage: #8CA98C;
@@ -123,33 +116,5 @@
     box-shadow:
       0 6px 24px rgba(122, 46, 111, 0.5),
       0 0 16px rgba(140, 169, 140, 0.45);
-  }
-}
-
-@layer base {
-  html,
-  body {
-    font-family: var(--font-sans);
-    min-height: 100vh;
-  }
-
-  body {
-    background-image:
-      radial-gradient(at 10% 10%, rgba(244, 215, 212, 0.75) 0px, transparent 50%),
-      radial-gradient(at 90% 15%, rgba(31, 42, 31, 0.08) 0px, transparent 45%),
-      radial-gradient(at 80% 85%, rgba(244, 215, 212, 0.55) 0px, transparent 50%);
-    background-attachment: fixed;
-  }
-
-  .dark body {
-    background-image:
-      radial-gradient(at 12% 10%, rgba(244, 215, 212, 0.14) 0px, transparent 48%),
-      radial-gradient(at 88% 20%, rgba(31, 42, 31, 0.75) 0px, transparent 55%),
-      radial-gradient(at 75% 88%, rgba(244, 215, 212, 0.1) 0px, transparent 50%);
-    background-attachment: fixed;
-  }
-
-  .font-arabic {
-    font-family: var(--font-arabic);
   }
 }

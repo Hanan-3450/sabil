@@ -146,7 +146,7 @@ export function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
         <div className="lg:col-span-2 rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-6 flex flex-col justify-between">
           <div>
-            <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#1A241A]/8 dark:bg-[#1A241A] text-[#1A241A] dark:text-[#9DB89D]">
+            <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#8CA98C]/20 dark:bg-[#1A241A] text-[#7A2E6F] dark:text-[#8CA98C]">
               Study Overview
             </span>
             <h1 className="text-2xl font-semibold mt-2">
@@ -190,7 +190,7 @@ export function DashboardPage() {
         <button
           type="button"
           onClick={() => navigate("/learn")}
-          className="text-left rounded-2xl bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white p-6 flex flex-col justify-between transition-colors cursor-pointer group"
+          className="text-left rounded-2xl bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] text-white p-6 flex flex-col justify-between transition-colors cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <div className="w-10 h-10 rounded-lg bg-white/15 flex items-center justify-center">
@@ -215,7 +215,7 @@ export function DashboardPage() {
           {kitabProgress.length === 0 && (
             <Link
               to="/settings"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1A241A] dark:text-[#9DB89D] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#7A2E6F] dark:text-[#8CA98C] hover:underline"
             >
               <Settings className="w-3.5 h-3.5" />
               <span>Add Kitab in Settings</span>
@@ -227,13 +227,13 @@ export function DashboardPage() {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-sm">
               <span className="font-medium">Overall Completion</span>
-              <span className="text-[#1A241A] dark:text-[#9DB89D] font-semibold">
+              <span className="text-[#7A2E6F] dark:text-[#8CA98C] font-semibold">
                 {stats.completionPercent}%
               </span>
             </div>
             <div className="h-2 rounded-full bg-[#FAF8F5] dark:bg-[#0B0F0D] border border-[#E7E5E4] dark:border-[#2A362A] overflow-hidden">
               <div
-                className="h-full bg-[#1A241A] dark:bg-[#9DB89D] transition-all duration-300"
+                className="h-full bg-[#1A241A] dark:bg-[#8CA98C] transition-all duration-300"
                 style={{ width: `${stats.completionPercent}%` }}
               />
             </div>
@@ -244,7 +244,7 @@ export function DashboardPage() {
               No Kitabs added yet. Visit{" "}
               <Link
                 to="/settings"
-                className="text-[#1A241A] dark:text-[#9DB89D] font-medium hover:underline"
+                className="text-[#7A2E6F] dark:text-[#8CA98C] font-medium hover:underline"
               >
                 Settings
               </Link>{" "}
@@ -265,7 +265,7 @@ export function DashboardPage() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="text-[11px] font-medium text-[#1A241A] dark:text-[#9DB89D]">
+                        <span className="text-[11px] font-medium text-[#7A2E6F] dark:text-[#8CA98C]">
                           {k.categoryName}
                         </span>
                         <h3 className="font-semibold text-sm truncate mt-0.5">
@@ -279,7 +279,7 @@ export function DashboardPage() {
 
                     <div className="h-1.5 rounded-full bg-[#E7E5E4] dark:bg-[#2A362A] overflow-hidden">
                       <div
-                        className="h-full bg-[#1A241A] dark:bg-[#9DB89D]"
+                        className="h-full bg-[#1A241A] dark:bg-[#8CA98C]"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -288,7 +288,7 @@ export function DashboardPage() {
                       <span className="inline-flex items-center gap-1">
                         {k.bookmarkPage ? (
                           <>
-                            <Bookmark className="w-3 h-3 text-[#1A241A] dark:text-[#9DB89D]" />
+                            <Bookmark className="w-3 h-3 text-[#7A2E6F] dark:text-[#8CA98C]" />
                             <span>Page {k.bookmarkPage}</span>
                           </>
                         ) : (
@@ -314,7 +314,7 @@ export function DashboardPage() {
           <h2 className="text-lg font-semibold">Ders Categories</h2>
           <Link
             to="/settings"
-            className="text-xs font-medium text-[#1A241A] dark:text-[#9DB89D] hover:underline"
+            className="text-xs font-medium text-[#7A2E6F] dark:text-[#8CA98C] hover:underline"
           >
             Manage →
           </Link>
@@ -331,7 +331,7 @@ export function DashboardPage() {
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-semibold text-base">{cat.name}</h3>
                   {cat.arabicName && (
-                    <span className="font-arabic text-lg text-[#1A241A] dark:text-[#9DB89D]">
+                    <span className="font-arabic text-lg text-[#7A2E6F] dark:text-[#8CA98C]">
                       {cat.arabicName}
                     </span>
                   )}
@@ -344,7 +344,7 @@ export function DashboardPage() {
               <div className="pt-2.5 border-t border-[#E7E5E4] dark:border-[#2A362A] flex items-center justify-between text-xs text-[#57534E] dark:text-[#9CA89C]">
                 <span>{cat.kitabCount} Kitab(s)</span>
                 <span className="inline-flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1A241A] dark:text-[#9DB89D]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#7A2E6F] dark:text-[#8CA98C]" />
                   {cat.finishedTracks}/{cat.totalTracks}
                 </span>
               </div>
@@ -357,7 +357,7 @@ export function DashboardPage() {
       <section className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <NotebookPen className="w-5 h-5 text-[#1A241A] dark:text-[#9DB89D]" />
+            <NotebookPen className="w-5 h-5 text-[#7A2E6F] dark:text-[#8CA98C]" />
             <h2 className="text-lg font-semibold">Saved Notes</h2>
           </div>
 
@@ -430,13 +430,13 @@ export function DashboardPage() {
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       {isOpen ? (
-                        <ChevronDown className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D] shrink-0" />
+                        <ChevronDown className="w-4 h-4 text-[#7A2E6F] dark:text-[#8CA98C] shrink-0" />
                       ) : (
                         <ChevronRight className="w-4 h-4 text-[#57534E] dark:text-[#9CA89C] shrink-0" />
                       )}
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                          <span className="px-2 py-0.5 rounded bg-[#1A241A]/8 dark:bg-[#1A241A] text-[#1A241A] dark:text-[#9DB89D] font-medium">
+                          <span className="px-2 py-0.5 rounded bg-[#8CA98C]/20 dark:bg-[#1A241A] text-[#7A2E6F] dark:text-[#8CA98C] font-medium">
                             {note.category.name}
                           </span>
                           <span className="px-2 py-0.5 rounded bg-[#FAF8F5] dark:bg-[#0B0F0D] border border-[#E7E5E4] dark:border-[#2A362A] font-medium">
@@ -482,7 +482,7 @@ export function DashboardPage() {
                         </span>
                         <Link
                           to={`/learn?categoryId=${note.categoryId}&kitabId=${note.kitabId}`}
-                          className="text-[#1A241A] dark:text-[#9DB89D] hover:underline"
+                          className="text-[#7A2E6F] dark:text-[#8CA98C] hover:underline"
                         >
                           Open Kitab →
                         </Link>

@@ -193,7 +193,7 @@ export function PdfStudyViewer({
             onClick={() => setNightPdf((v) => !v)}
             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${
               nightPdf
-                ? "bg-[#1A241A] dark:bg-[#2F402F] text-white border-[#1A241A] dark:border-[#3D523D]"
+                ? "bg-[#7A2E6F] dark:bg-[#8CA98C] dark:text-[#0D120E] text-white border-[#1A241A] dark:border-[#3D523D]"
                 : "border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] text-[#57534E] dark:text-[#9CA89C]"
             }`}
             title="Night reading filter"
@@ -205,7 +205,7 @@ export function PdfStudyViewer({
           <button
             type="button"
             onClick={() => setShowPinForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] text-white text-xs font-medium cursor-pointer"
             title="Pin current page"
           >
             <Bookmark className="w-3.5 h-3.5" />
@@ -226,8 +226,8 @@ export function PdfStudyViewer({
 
       {/* Saved Marker Strip */}
       {bookmark && (
-        <div className="px-3.5 py-2 border-b border-[#E7E5E4] dark:border-[#2A362A] bg-[#1A241A]/8 dark:bg-[#1A241A] flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-[#1A241A] dark:text-[#9DB89D]">
+        <div className="px-3.5 py-2 border-b border-[#E7E5E4] dark:border-[#2A362A] bg-[#8CA98C]/20 dark:bg-[#1A241A] flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[#7A2E6F] dark:text-[#8CA98C]">
             <Bookmark className="w-3.5 h-3.5 fill-current shrink-0" />
             <span>
               <strong>Marker:</strong> Page {bookmark.pageNumber}
@@ -238,7 +238,7 @@ export function PdfStudyViewer({
             <button
               type="button"
               onClick={() => goToPage(bookmark.pageNumber)}
-              className="font-medium text-[#1A241A] dark:text-[#9DB89D] hover:underline cursor-pointer shrink-0"
+              className="font-medium text-[#7A2E6F] dark:text-[#8CA98C] hover:underline cursor-pointer shrink-0"
             >
               Jump →
             </button>
@@ -262,7 +262,7 @@ export function PdfStudyViewer({
           <button
             type="submit"
             disabled={savingPin}
-            className="px-3 py-1.5 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] text-white text-xs font-medium cursor-pointer"
           >
             {savingPin ? "Saving..." : "Save Marker"}
           </button>

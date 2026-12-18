@@ -398,7 +398,7 @@ export function LearnPage() {
               <p className="text-sm font-medium">No Kitabs yet</p>
               <Link
                 to="/settings"
-                className="inline-block px-4 py-2 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium"
+                className="inline-block px-4 py-2 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] text-white text-xs font-medium"
               >
                 Add Kitab in Settings
               </Link>
@@ -413,7 +413,7 @@ export function LearnPage() {
                     onClick={() => handleKitabPick(k.id)}
                     className="text-left rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-4 hover:border-[#1A241A] dark:hover:border-[#6E8B6E] transition-colors space-y-1 cursor-pointer"
                   >
-                    <span className="text-[11px] font-medium text-[#1A241A] dark:text-[#9DB89D]">
+                    <span className="text-[11px] font-medium text-[#7A2E6F] dark:text-[#8CA98C]">
                       {cat?.name || "Kitab"}
                     </span>
                     <h3 className="font-semibold text-base">{k.title}</h3>
@@ -459,7 +459,7 @@ export function LearnPage() {
                 onClick={() => setMobilePane(id as typeof mobilePane)}
                 className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium border cursor-pointer ${
                   mobilePane === id
-                    ? "bg-[#1A241A] dark:bg-[#2F402F] text-white border-[#1A241A] dark:border-[#3D523D]"
+                    ? "bg-[#7A2E6F] dark:bg-[#8CA98C] dark:text-[#0D120E] text-white border-[#1A241A] dark:border-[#3D523D]"
                     : "bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] border-[#E7E5E4] dark:border-[#2A362A]"
                 }`}
               >
@@ -474,8 +474,8 @@ export function LearnPage() {
             <div className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <Headphones className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D] shrink-0" />
-                  <span className="text-xs font-semibold text-[#1A241A] dark:text-[#9DB89D] shrink-0">
+                  <Headphones className="w-4 h-4 text-[#7A2E6F] dark:text-[#8CA98C] shrink-0" />
+                  <span className="text-xs font-semibold text-[#7A2E6F] dark:text-[#8CA98C] shrink-0">
                     #{activeTrack.trackNumber}
                   </span>
                   <span className="text-sm font-medium truncate">
@@ -491,7 +491,7 @@ export function LearnPage() {
                       onClick={() => setPlaybackRate(speed)}
                       className={`px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer ${
                         playbackRate === speed
-                          ? "bg-[#1A241A] dark:bg-[#2F402F] text-white"
+                          ? "bg-[#7A2E6F] dark:bg-[#8CA98C] dark:text-[#0D120E] text-white"
                           : "bg-[#FAF8F5] dark:bg-[#0B0F0D] border border-[#E7E5E4] dark:border-[#2A362A] text-[#57534E] dark:text-[#9CA89C]"
                       }`}
                     >
@@ -554,7 +554,7 @@ export function LearnPage() {
                   onClick={() => setRightTab("tracks")}
                   className={`py-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                     rightTab === "tracks"
-                      ? "bg-[#1A241A] dark:bg-[#2F402F] text-white"
+                      ? "bg-[#7A2E6F] dark:bg-[#8CA98C] dark:text-[#0D120E] text-white"
                       : "text-[#57534E] dark:text-[#9CA89C] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4]"
                   }`}
                 >
@@ -565,7 +565,7 @@ export function LearnPage() {
                   onClick={() => setRightTab("notes")}
                   className={`py-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                     rightTab === "notes"
-                      ? "bg-[#1A241A] dark:bg-[#2F402F] text-white"
+                      ? "bg-[#7A2E6F] dark:bg-[#8CA98C] dark:text-[#0D120E] text-white"
                       : "text-[#57534E] dark:text-[#9CA89C] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4]"
                   }`}
                 >
@@ -607,7 +607,7 @@ export function LearnPage() {
                           key={track.id}
                           className={`rounded-xl border p-3 space-y-2.5 transition-colors ${
                             isActive
-                              ? "border-[#1A241A] dark:border-[#4A634A] bg-[#1A241A]/5 dark:bg-[#1A241A]/80"
+                              ? "border-[#1A241A] dark:border-[#4A634A] bg-[#7A2E6F]/10 dark:bg-[#8CA98C]/200"
                               : "border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D]"
                           }`}
                         >
@@ -617,7 +617,7 @@ export function LearnPage() {
                             className="w-full text-left flex items-start justify-between gap-2 cursor-pointer"
                           >
                             <div className="min-w-0">
-                              <span className="text-xs font-semibold text-[#1A241A] dark:text-[#9DB89D]">
+                              <span className="text-xs font-semibold text-[#7A2E6F] dark:text-[#8CA98C]">
                                 Track #{track.trackNumber}
                               </span>
                               <p className="text-sm font-medium truncate">
@@ -625,7 +625,7 @@ export function LearnPage() {
                               </p>
                             </div>
                             {isActive && (
-                              <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-[#1A241A] dark:bg-[#2F402F] text-white shrink-0">
+                              <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-[#7A2E6F] dark:bg-[#8CA98C] dark:text-[#0D120E] text-white shrink-0">
                                 Playing
                               </span>
                             )}
@@ -643,7 +643,7 @@ export function LearnPage() {
                                     "NOT_FINISHED"
                                   )
                                 }
-                                className="accent-[#1A241A] dark:accent-[#9DB89D]"
+                                className="accent-[#1A241A] dark:accent-[#8CA98C]"
                               />
                               <span
                                 className={
@@ -664,12 +664,12 @@ export function LearnPage() {
                                 onChange={() =>
                                   handleTrackStatusChange(track.id, "FINISHED")
                                 }
-                                className="accent-[#1A241A] dark:accent-[#9DB89D]"
+                                className="accent-[#1A241A] dark:accent-[#8CA98C]"
                               />
                               <span
                                 className={
                                   track.status === "FINISHED"
-                                    ? "font-medium text-[#1A241A] dark:text-[#9DB89D]"
+                                    ? "font-medium text-[#7A2E6F] dark:text-[#8CA98C]"
                                     : "text-[#57534E] dark:text-[#9CA89C]"
                                 }
                               >
@@ -703,7 +703,7 @@ export function LearnPage() {
                   <button
                     type="button"
                     onClick={() => setShowNoteForm((v) => !v)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] text-white text-xs font-medium cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Take Note</span>
@@ -745,7 +745,7 @@ export function LearnPage() {
                       <button
                         type="submit"
                         disabled={savingNote}
-                        className="px-3 py-1.5 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] text-white text-xs font-medium cursor-pointer"
                       >
                         {savingNote ? "Saving..." : "Save Note"}
                       </button>
@@ -801,7 +801,7 @@ export function LearnPage() {
                               <div className="flex gap-2">
                                 <button
                                   type="submit"
-                                  className="px-2.5 py-1 rounded bg-[#1A241A] dark:bg-[#2F402F] text-white text-xs cursor-pointer"
+                                  className="px-2.5 py-1 rounded bg-[#7A2E6F] dark:bg-[#8CA98C] dark:text-[#0D120E] text-white text-xs cursor-pointer"
                                 >
                                   Save
                                 </button>
@@ -830,12 +830,12 @@ export function LearnPage() {
                               >
                                 <div className="flex items-center gap-2 min-w-0">
                                   {isExpanded ? (
-                                    <ChevronDown className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D] shrink-0" />
+                                    <ChevronDown className="w-4 h-4 text-[#7A2E6F] dark:text-[#8CA98C] shrink-0" />
                                   ) : (
                                     <ChevronRight className="w-4 h-4 text-[#57534E] dark:text-[#9CA89C] shrink-0" />
                                   )}
                                   <div className="min-w-0">
-                                    <p className="text-xs font-semibold text-[#1A241A] dark:text-[#9DB89D] truncate">
+                                    <p className="text-xs font-semibold text-[#7A2E6F] dark:text-[#8CA98C] truncate">
                                       {note.dersTitle}
                                     </p>
                                     {!isExpanded && (

@@ -456,7 +456,7 @@ export function SettingsPage() {
             onClick={() => setTab(t.id as typeof tab)}
             className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
               tab === t.id
-                ? "bg-[#1A241A] dark:bg-[#2F402F] text-white"
+                ? "bg-[#7A2E6F] dark:bg-[#8CA98C] dark:text-[#0D120E] text-white"
                 : "bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] border border-[#E7E5E4] dark:border-[#2A362A] text-[#57534E] dark:text-[#9CA89C] hover:text-[#0B0F0D] dark:hover:text-[#ECEAE4]"
             }`}
           >
@@ -472,7 +472,7 @@ export function SettingsPage() {
       )}
 
       {notice && (
-        <div className="p-3.5 rounded-lg border border-[#1A241A]/20 dark:border-[#3A4D3A] bg-[#1A241A]/8 dark:bg-[#1A241A] text-xs text-[#1A241A] dark:text-[#9DB89D] flex items-center gap-2">
+        <div className="p-3.5 rounded-lg border border-[#1A241A]/20 dark:border-[#3A4D3A] bg-[#8CA98C]/20 dark:bg-[#1A241A] text-xs text-[#7A2E6F] dark:text-[#8CA98C] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{notice}</span>
         </div>
@@ -486,7 +486,7 @@ export function SettingsPage() {
             className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-4"
           >
             <div className="flex items-center gap-2">
-              <BookPlus className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D]" />
+              <BookPlus className="w-4 h-4 text-[#7A2E6F] dark:text-[#8CA98C]" />
               <h2 className="font-semibold text-sm">Add New Kitab</h2>
             </div>
 
@@ -553,7 +553,7 @@ export function SettingsPage() {
               <button
                 type="submit"
                 disabled={creatingKitab || categories.length === 0}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] disabled:opacity-60 text-white text-sm font-medium cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] disabled:opacity-60 text-white text-sm font-medium cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>{creatingKitab ? "Creating..." : "Create Kitab"}</span>
@@ -621,7 +621,7 @@ export function SettingsPage() {
                         <div className="flex gap-2">
                           <button
                             type="submit"
-                            className="px-3 py-1.5 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] text-white text-xs font-medium cursor-pointer"
                           >
                             Save changes
                           </button>
@@ -637,7 +637,7 @@ export function SettingsPage() {
                     ) : (
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#1A241A]/8 dark:bg-[#1A241A] text-[#1A241A] dark:text-[#9DB89D] border border-[#1A241A]/15 dark:border-[#3A4D3A]">
+                          <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#8CA98C]/20 dark:bg-[#1A241A] text-[#7A2E6F] dark:text-[#8CA98C] border border-[#7A2E6F]/25 dark:border-[#3A4D3A]">
                             {kitab.category.name}
                           </span>
                           <h3 className="text-lg font-semibold mt-1.5">
@@ -679,7 +679,7 @@ export function SettingsPage() {
                       <div className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] p-3.5 space-y-2.5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2 text-xs font-medium">
-                            <FileText className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D]" />
+                            <FileText className="w-4 h-4 text-[#7A2E6F] dark:text-[#8CA98C]" />
                             <span>Kitab PDF</span>
                           </div>
                           <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] border border-[#E7E5E4] dark:border-[#2A362A] text-xs font-medium hover:border-[#1A241A] cursor-pointer">
@@ -706,7 +706,7 @@ export function SettingsPage() {
                             </div>
                             <div className="h-1.5 rounded-full bg-[#E7E5E4] dark:bg-[#2A362A] overflow-hidden">
                               <div
-                                className="h-full bg-[#1A241A] dark:bg-[#9DB89D] transition-all"
+                                className="h-full bg-[#1A241A] dark:bg-[#8CA98C] transition-all"
                                 style={{ width: `${pdfPct}%` }}
                               />
                             </div>
@@ -725,7 +725,7 @@ export function SettingsPage() {
                       <div className="rounded-xl border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] p-3.5 space-y-2.5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2 text-xs font-medium">
-                            <Music className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D]" />
+                            <Music className="w-4 h-4 text-[#7A2E6F] dark:text-[#8CA98C]" />
                             <span>Audio ({kitab.audioTracks.length})</span>
                           </div>
                           <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] border border-[#E7E5E4] dark:border-[#2A362A] text-xs font-medium hover:border-[#1A241A] cursor-pointer">
@@ -757,7 +757,7 @@ export function SettingsPage() {
                             </div>
                             <div className="h-1.5 rounded-full bg-[#E7E5E4] dark:bg-[#2A362A] overflow-hidden">
                               <div
-                                className="h-full bg-[#1A241A] dark:bg-[#9DB89D] transition-all"
+                                className="h-full bg-[#1A241A] dark:bg-[#8CA98C] transition-all"
                                 style={{ width: `${audioUploadState.percent}%` }}
                               />
                             </div>
@@ -778,7 +778,7 @@ export function SettingsPage() {
                             className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#0B0F0D] text-xs"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="font-semibold text-[#1A241A] dark:text-[#9DB89D] shrink-0">
+                              <span className="font-semibold text-[#7A2E6F] dark:text-[#8CA98C] shrink-0">
                                 #{track.trackNumber}
                               </span>
                               <span className="truncate">{track.title}</span>
@@ -813,7 +813,7 @@ export function SettingsPage() {
             className="rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-5 space-y-4"
           >
             <div className="flex items-center gap-2">
-              <FolderPlus className="w-4 h-4 text-[#1A241A] dark:text-[#9DB89D]" />
+              <FolderPlus className="w-4 h-4 text-[#7A2E6F] dark:text-[#8CA98C]" />
               <h2 className="font-semibold text-sm">New Category</h2>
             </div>
 
@@ -861,7 +861,7 @@ export function SettingsPage() {
               <button
                 type="submit"
                 disabled={creatingCat}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] disabled:opacity-60 text-white text-sm font-medium cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] disabled:opacity-60 text-white text-sm font-medium cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>{creatingCat ? "Adding..." : "Add Category"}</span>
@@ -907,7 +907,7 @@ export function SettingsPage() {
                     <div className="flex gap-2">
                       <button
                         type="submit"
-                        className="px-3 py-1 rounded-lg bg-[#1A241A] hover:bg-[#0B0F0D] dark:bg-[#2B3A2B] dark:hover:bg-[#364936] text-white text-xs font-medium cursor-pointer"
+                        className="px-3 py-1 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] text-white text-xs font-medium cursor-pointer"
                       >
                         Save
                       </button>
@@ -926,7 +926,7 @@ export function SettingsPage() {
                       <div className="flex items-baseline gap-2">
                         <h3 className="font-semibold text-sm">{cat.name}</h3>
                         {cat.arabicName && (
-                          <span className="font-arabic text-base text-[#1A241A] dark:text-[#9DB89D]">
+                          <span className="font-arabic text-base text-[#7A2E6F] dark:text-[#8CA98C]">
                             {cat.arabicName}
                           </span>
                         )}
