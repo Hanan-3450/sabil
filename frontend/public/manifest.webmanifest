@@ -4,8 +4,8 @@
   "description": "Self-paced Islamic ders study platform with Kitab PDFs, audio tracks, and notes.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF8F5",
-  "theme_color": "#1A241A",
+  "background_color": "#F8F7F2",
+  "theme_color": "#0F5C4C",
   "icons": [
     {
       "src": "/icon.svg",

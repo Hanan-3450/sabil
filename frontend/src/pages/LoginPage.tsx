@@ -28,7 +28,17 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between p-4 sm:p-6">
+    <div className="min-h-screen flex flex-col justify-between p-4 sm:p-6 relative overflow-x-hidden">
+      {/* Ambient Emerald & Gold Orbs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -top-24 -left-24 h-96 w-96 rounded-full bg-[#0F5C4C]/15 dark:bg-[#2BB896]/15 blur-3xl -z-10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed bottom-0 -right-24 h-96 w-96 rounded-full bg-[#B88A3E]/15 dark:bg-[#E2B96F]/15 blur-3xl -z-10"
+      />
+
       <div className="flex items-center justify-between max-w-md w-full mx-auto">
         <Link to="/">
           <BrandLogo size="sm" />
@@ -36,16 +46,16 @@ export function LoginPage() {
         <ThemeToggle />
       </div>
 
-      <div className="max-w-md w-full mx-auto rounded-2xl border border-[#E7E5E4] dark:border-[#2A362A] bg-white/60 dark:bg-[#141C16]/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(122,46,111,0.07),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_10px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] p-6 sm:p-7 space-y-5 my-8">
+      <div className="max-w-md w-full mx-auto glass-card p-6 sm:p-7 space-y-5 my-8">
         <div>
           <h1 className="text-xl font-semibold">Sign in</h1>
-          <p className="text-xs text-[#57534E] dark:text-[#9CA89C] mt-1">
+          <p className="text-xs text-[#4E635E] dark:text-[#94ACA6] mt-1">
             Continue to your study library.
           </p>
         </div>
 
         {error && (
-          <div className="p-3 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300">
+          <div className="p-3 rounded-xl border border-red-200/80 dark:border-red-900/50 bg-red-50/80 dark:bg-red-950/35 backdrop-blur-sm text-xs text-red-700 dark:text-red-300">
             {error}
           </div>
         )}
@@ -59,7 +69,7 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="student@example.com"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-sm focus:outline-none focus:border-[#1A241A] dark:focus:border-[#8CA98C]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#0F5C4C]/15 dark:border-[#E2B96F]/20 bg-white/65 dark:bg-white/5 backdrop-blur-md text-sm transition-colors focus:outline-none focus:border-[#0F5C4C] dark:focus:border-[#2BB896]"
             />
           </div>
 
@@ -71,32 +81,32 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E5E4] dark:border-[#2A362A] bg-[#FAF8F5] dark:bg-[#0B0F0D] text-sm focus:outline-none focus:border-[#1A241A] dark:focus:border-[#8CA98C]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#0F5C4C]/15 dark:border-[#E2B96F]/20 bg-white/65 dark:bg-white/5 backdrop-blur-md text-sm transition-colors focus:outline-none focus:border-[#0F5C4C] dark:focus:border-[#2BB896]"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 rounded-lg bg-[#7A2E6F] hover:bg-[#612358] dark:bg-[#8CA98C] dark:hover:bg-[#7A9A7A] dark:text-[#0D120E] shadow-[0_4px_16px_rgba(122,46,111,0.3)] disabled:opacity-60 text-white text-sm font-medium transition-colors cursor-pointer"
+            className="sparkle-btn w-full py-2.5 text-sm disabled:opacity-60"
           >
             {submitting ? "Signing in..." : "Sign in"}
           </button>
         </form>
 
-        <p className="text-xs text-center text-[#57534E] dark:text-[#9CA89C]">
+        <p className="text-xs text-center text-[#4E635E] dark:text-[#94ACA6]">
           New to Sabil?{" "}
           <Link
             to="/register"
-            className="text-[#7A2E6F] dark:text-[#8CA98C] font-medium hover:underline"
+            className="text-[#0F5C4C] dark:text-[#2BB896] font-medium hover:underline"
           >
             Create an account
           </Link>
         </p>
       </div>
 
-      <div className="text-center text-xs text-[#57534E] dark:text-[#9CA89C]">
-        <Link to="/" className="hover:underline">
+      <div className="text-center text-xs text-[#4E635E] dark:text-[#94ACA6]">
+        <Link to="/" className="hover:text-[#0F5C4C] dark:hover:text-[#E2B96F] transition-colors">
           ← Back to home
         </Link>
       </div>
